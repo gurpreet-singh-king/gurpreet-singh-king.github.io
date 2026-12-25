@@ -67,10 +67,6 @@
           <i class="fa-solid fa-moon" id="theme-icon"></i>
         </button>
 
-        <!-- Admin / Customizer Button -->
-        <button id="admin-modal-btn" class="admin-toggle-btn" title="Edit Site Details (Admin PIN: gsk2026)" aria-label="Open Admin Customizer">
-          <i class="fa-solid fa-sliders"></i>
-        </button>
 
         <!-- Mobile Menu Toggle -->
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
@@ -1476,7 +1472,7 @@
             <li><a href="#careers">Career Opportunities</a></li>
             <li><a href="#contact">Contact Me</a></li>
             <li><a href="#" id="footer-resume-link">Resume Sheet</a></li>
-            <li><a href="#" id="footer-admin-link"><i class="fa-solid fa-lock"></i> Admin Portal</a></li>
+            <li><a href="admin.html"><i class="fa-solid fa-lock"></i> Admin Portal</a></li>
           </ul>
         </div>
       </div>
@@ -1593,73 +1589,11 @@
     </div>
   </div>
 
-  <!-- 4. Admin / Content Customizer Modal -->
-  <div class="modal-overlay" id="admin-modal" role="dialog" aria-modal="true">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 style="font-size: 1.35rem;"><i class="fa-solid fa-sliders"></i> Site Customizer & Admin Panel</h3>
-        <button class="modal-close-btn" id="close-admin-modal" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <!-- Auth check -->
-        <div id="admin-auth-view">
-          <p style="margin-bottom: 1rem; font-size: 0.95rem;">
-            Enter the Admin PIN to manage contact numbers, social links, and university details in your browser's persistent storage.
-          </p>
-          <div class="form-group" style="margin-bottom: 1.25rem;">
-            <label class="form-label">Security PIN (Default: <code>gsk2026</code>)</label>
-            <input type="password" id="admin-pin-input" class="form-input" placeholder="Enter PIN">
-          </div>
-          <button class="btn btn-primary" id="admin-login-btn">
-            <i class="fa-solid fa-lock-open"></i> Unlock Settings
-          </button>
-        </div>
-
-        <!-- Settings Form (hidden initially) -->
-        <div id="admin-settings-view" style="display: none;">
-          <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--accent-cyan);">
-            <i class="fa-solid fa-check-circle"></i> Authenticated. Updates are saved locally and persist across reloads.
-          </p>
-
-          <form id="admin-settings-form" style="display: flex; flex-direction: column; gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label">Phone / WhatsApp Number (with country code, e.g. +923001234567)</label>
-              <input type="text" id="setting-phone" class="form-input" placeholder="+923000000000">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">BS Degree Institution Name (Currently editable)</label>
-              <input type="text" id="setting-institution" class="form-input" placeholder="e.g. University / Institution Name">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">LinkedIn Profile URL</label>
-              <input type="url" id="setting-linkedin" class="form-input" placeholder="https://linkedin.com/in/...">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">GitHub Profile URL</label>
-              <input type="url" id="setting-github" class="form-input" placeholder="https://github.com/gurpreet-singh-king">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input type="email" id="setting-email" class="form-input" placeholder="technicalgsk001@gmail.com">
-            </div>
-
-            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-              <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-floppy-disk"></i> Save Changes
-              </button>
-              <button type="button" class="btn btn-secondary" id="admin-reset-btn">
-                Reset Defaults
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Supabase Official Client JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Centralized Config -->
+  <script src="config.js"></script>
 
   <!-- JavaScript -->
   <script src="app.js"></script>

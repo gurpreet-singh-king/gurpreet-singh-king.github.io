@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSK Enterprise Admin Operations & Security Portal</title>
+  
+  <!-- Disallow Search Engine Indexing of Admin Portal -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="admin.css">
+
+  <!-- Supabase Official Client JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Centralized Config -->
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <div class="admin-grid-bg" aria-hidden="true"></div>
+  <div id="admin-toast-container" class="admin-toast-container"></div>
+
+  <!-- ========================================================================
+       1. AUTHENTICATION CONTAINER (Displayed when unauthenticated)
+       ======================================================================== -->
+  <div id="auth-section" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-brand">
+          <span class="auth-badge">GSK</span>
+          <span>Security Portal</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-sub);">
+          Enterprise Administrative Authentication
+        </p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Administrator Email</label>
+          <input type="email" id="login-email" class="form-control" placeholder="admin@domain.com" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Master Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••••••" autocomplete="current-password" required>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem;">
+          <a href="#" id="forgot-password-link" style="color: var(--cyan-primary); text-decoration: none;">Forgot password?</a>
+          <span id="rate-limit-notice" style="color: var(--amber-accent); display: none;">Rate limiting active</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%;">
+          <i class="fa-solid fa-lock"></i> Authenticate & Enter
+        </button>
+      </form>
+
+      <!-- Password Reset Form (Hidden by default) -->
+      <form id="reset-password-form" style="display: none; margin-top: 1rem;">
+        <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1rem;">
+          Enter your registered administrator email to receive a cryptographically signed password reset link.
+        </p>
+        <div class="form-group">
+          <input type="email" id="reset-email" class="form-control" placeholder="admin@domain.com" required>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Send Reset Link</button>
+          <button type="button" class="btn btn-secondary" id="cancel-reset-btn">Cancel</button>
+        </div>
+      </form>
+
+      <div style="margin-top: 2rem; padding: 0.85rem; border-radius: var(--radius-sm); background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); font-size: 0.78rem; color: var(--text-dim); text-align: center;">
+        <i class="fa-solid fa-shield-cat" style="color: var(--cyan-primary);"></i> Protected by Supabase Auth & PostgreSQL Row Level Security (RLS). Public registration is disabled.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. DASHBOARD CONTAINER (Displayed only after verified RBAC authorization)
+       ======================================================================== -->
+  <div id="dashboard-section" class="admin-wrapper" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="auth-badge">GSK</span>
+        <span>Admin Console</span>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li>
+          <button class="nav-item-btn active" data-tab="tab-overview">
+            <i class="fa-solid fa-gauge-high"></i> Overview
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-profile">
+            <i class="fa-solid fa-id-card"></i> Profile & Identity
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-projects">
+            <i class="fa-solid fa-diagram-project"></i> Projects Showcase
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-certs">
+            <i class="fa-solid fa-certificate"></i> Certifications (14)
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-services">
+            <i class="fa-solid fa-hand-holding-hand"></i> Services (20)
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-messages">
+            <i class="fa-solid fa-envelope"></i> Messages Inbox
+            <span id="unread-messages-badge" class="badge badge-info" style="margin-left: auto; display: none;">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-audit">
+            <i class="fa-solid fa-shield-halved"></i> Audit Logs
+          </button>
+        </li>
+        <li id="nav-item-team">
+          <button class="nav-item-btn" data-tab="tab-team">
+            <i class="fa-solid fa-users-gear"></i> Team & RBAC
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tab-backup">
+            <i class="fa-solid fa-database"></i> Backup & Recovery
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <i class="fa-solid fa-user-shield" style="font-size: 1.5rem; color: var(--cyan-primary);"></i>
+          <div style="overflow: hidden;">
+            <div id="admin-user-email" style="font-size: 0.82rem; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">admin@gsk</div>
+            <div id="admin-user-role" class="user-role-tag">ROLE</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-secondary btn-sm" style="width: 100%;">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Secure Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="header-title" id="page-heading">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard Overview
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site
+          </a>
+          <span class="badge badge-success" id="connection-status">
+            <i class="fa-solid fa-circle"></i> Supabase RLS Connected
+          </span>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- ==================================================================
+             TAB 1: OVERVIEW & METRICS
+             ================================================================== -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon-box"><i class="fa-solid fa-diagram-project"></i></div>
+              <div>
+                <div class="metric-value" id="count-projects">0</div>
+                <div class="metric-label">Showcase Projects</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="border-color: rgba(168, 85, 247, 0.4); color: var(--purple-accent);"><i class="fa-solid fa-certificate"></i></div>
+              <div>
+                <div class="metric-value" id="count-certs">0</div>
+                <div class="metric-label">Credentials & Diplomas</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="border-color: rgba(16, 185, 129, 0.4); color: var(--green-accent);"><i class="fa-solid fa-envelope-open-text"></i></div>
+              <div>
+                <div class="metric-value" id="count-messages">0</div>
+                <div class="metric-label">Unread Messages</div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="border-color: rgba(245, 158, 11, 0.4); color: var(--amber-accent);"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <div class="metric-value" id="count-logs">0</div>
+                <div class="metric-label">Audit Log Events</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">
+              <i class="fa-solid fa-shield-virus" style="color: var(--cyan-primary);"></i> Active Security & Database Status
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+              All database reads and writes are validated by PostgreSQL Row Level Security (RLS) policies. Sensitive operations generate immutable audit records.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+              <div style="padding: 1rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan-primary);">AUTHENTICATION</div>
+                <div style="font-weight: 600; margin-top: 0.25rem;">Supabase Auth (BCrypt / Argon2)</div>
+                <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Encrypted session tokens, zero plaintext passwords.</div>
+              </div>
+              <div style="padding: 1rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--green-accent);">AUTHORIZATION</div>
+                <div style="font-weight: 600; margin-top: 0.25rem;">PostgreSQL Row Level Security (RLS)</div>
+                <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Public visitors restricted to SELECT; writes enforce role.</div>
+              </div>
+              <div style="padding: 1rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--purple-accent);">AUDIT INTEGRITY</div>
+                <div style="font-weight: 600; margin-top: 0.25rem;">Immutable Append-Only Logging</div>
+                <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.25rem;">Trigger-backed automated capture on all core tables.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 2: PROFILE & IDENTITY
+             ================================================================== -->
+        <section id="tab-profile" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Profile Information & Professional Identity</h3>
+              <button class="btn btn-primary btn-sm" id="save-profile-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+              </button>
+            </div>
+            <form id="profile-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="prof-fullname" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Brand Name</label>
+                  <input type="text" id="prof-brand" class="form-control" required>
+                </div>
+                <div class="form-group col-full">
+                  <label class="form-label">Professional Title</label>
+                  <input type="text" id="prof-title" class="form-control" required>
+                </div>
+                <div class="form-group col-full">
+                  <label class="form-label">Primary Headline</label>
+                  <input type="text" id="prof-headline-primary" class="form-control" required>
+                </div>
+                <div class="form-group col-full">
+                  <label class="form-label">Secondary Headline</label>
+                  <input type="text" id="prof-headline-secondary" class="form-control" required>
+                </div>
+                <div class="form-group col-full">
+                  <label class="form-label">Biography & Introduction</label>
+                  <textarea id="prof-bio" class="form-control" style="min-height: 140px;" required></textarea>
+                </div>
+                <div class="form-group col-full">
+                  <label class="form-label">Personal Philosophy Quote</label>
+                  <input type="text" id="prof-quote" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Email</label>
+                  <input type="email" id="prof-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">WhatsApp / Phone Number</label>
+                  <input type="text" id="prof-phone" class="form-control" placeholder="+923000000000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input type="text" id="prof-location" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Hero Status Badge</label>
+                  <input type="text" id="prof-status-badge" class="form-control">
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 3: PROJECTS SHOWCASE
+             ================================================================== -->
+        <section id="tab-projects" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Projects Showcase Management</h3>
+              <button class="btn btn-primary btn-sm" id="add-project-btn">
+                <i class="fa-solid fa-plus"></i> Add New Project
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title & Brand</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Published</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 4: CERTIFICATIONS & DIPLOMAS
+             ================================================================== -->
+        <section id="tab-certs" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Certifications & Diplomas (14 Credentials)</h3>
+              <button class="btn btn-primary btn-sm" id="add-cert-btn">
+                <i class="fa-solid fa-plus"></i> Add Credential
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Certificate Title</th>
+                    <th>Issuing Organization</th>
+                    <th>Status</th>
+                    <th>Order</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="certs-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 5: SERVICES (20)
+             ================================================================== -->
+        <section id="tab-services" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Professional Services (20 Offerings)</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Service Title</th>
+                    <th>Availability Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="services-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 6: MESSAGES INBOX
+             ================================================================== -->
+        <section id="tab-messages" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Public Contact Inquiries</h3>
+              <button class="btn btn-secondary btn-sm" id="refresh-messages-btn">
+                <i class="fa-solid fa-rotate"></i> Refresh Inbox
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sender Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messages-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 7: AUDIT LOGS
+             ================================================================== -->
+        <section id="tab-audit" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <div>
+                <h3>Immutable System Audit Logs</h3>
+                <p style="font-size: 0.82rem; color: var(--text-dim); margin-top: 0.25rem;">
+                  Database-enforced append-only audit trail. Cannot be altered or deleted.
+                </p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="refresh-audit-btn">
+                <i class="fa-solid fa-rotate"></i> Refresh Logs
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Admin Email</th>
+                    <th>Action</th>
+                    <th>Table Affected</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 8: TEAM & RBAC (SUPER ADMIN ONLY)
+             ================================================================== -->
+        <section id="tab-team" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <div>
+                <h3>Team & Role-Based Access Control</h3>
+                <p style="font-size: 0.85rem; color: var(--text-sub);">
+                  Manage Super Admin and Editor permissions securely without public registration.
+                </p>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 2rem; padding: 1.25rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+              <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Grant Editor Role to User</h4>
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <input type="email" id="new-editor-email" class="form-control" style="flex: 1; min-width: 260px;" placeholder="user@domain.com (must exist in Supabase Auth)">
+                <button class="btn btn-primary" id="grant-editor-btn">
+                  <i class="fa-solid fa-user-plus"></i> Grant Editor Access
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User Email</th>
+                    <th>Assigned Role</th>
+                    <th>Granted Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="team-table-body">
+                  <!-- Loaded dynamically from PostgreSQL -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 9: BACKUP & DISASTER RECOVERY
+             ================================================================== -->
+        <section id="tab-backup" class="tab-panel">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Database Backup & Disaster Recovery Architecture</h3>
+            </div>
+
+            <p style="font-size: 0.95rem; color: var(--text-sub); margin-bottom: 1.5rem; line-height: 1.7;">
+              In accordance with enterprise resilience standards, regular database snapshots must be performed and verified. Below is both an immediate client-authenticated JSON export and documented platform recovery procedures.
+            </p>
+
+            <div style="padding: 1.5rem; border-radius: var(--radius-md); background: rgba(0, 210, 255, 0.05); border: 1px solid var(--border-accent); margin-bottom: 2rem;">
+              <h4 style="color: var(--cyan-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-download"></i> Immediate Full Database Export
+              </h4>
+              <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 1rem;">
+                Extracts complete data across profiles, education, certifications, projects, experiences, services, settings, and contact messages as a timestamped JSON file.
+              </p>
+              <button class="btn btn-primary" id="export-db-json-btn">
+                <i class="fa-solid fa-file-export"></i> Download Database JSON Backup
+              </button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="padding: 1.25rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+                <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-clock-rotate-left"></i> 1. Supabase Point-in-Time Recovery (PITR)</h4>
+                <p style="font-size: 0.85rem; color: var(--text-sub);">
+                  In production on Supabase Pro tiers, enable automated daily physical backups & Point-in-Time Recovery under <em>Project Settings -> Database -> Backups</em>.
+                </p>
+              </div>
+
+              <div style="padding: 1.25rem; border-radius: var(--radius-sm); background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);">
+                <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-terminal"></i> 2. pg_dump CLI Disaster Recovery Command</h4>
+                <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 0.5rem;">
+                  Run scheduled PostgreSQL logical dumps via command line using your secure database connection string:
+                </p>
+                <code style="display: block; padding: 0.75rem; border-radius: 4px; background: #000; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan-primary);">
+                  pg_dump "postgresql://postgres:[PASSWORD]@db.[PROJECT-ID].supabase.co:5432/postgres" > gsk_backup_$(date +%Y%m%d).sql
+                </code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODALS
+       ======================================================================== -->
+
+  <!-- Project Edit / Create Modal -->
+  <div id="project-modal" class="admin-modal">
+    <div class="admin-modal-card">
+      <div class="modal-title-row">
+        <h3 id="modal-project-heading">Add New Project</h3>
+        <button class="btn btn-secondary btn-sm close-modal-btn">&times;</button>
+      </div>
+      <form id="project-form">
+        <input type="hidden" id="proj-id">
+        <div class="form-group">
+          <label class="form-label">Project Title</label>
+          <input type="text" id="proj-title" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unique Slug (URL safe, e.g. gsk-cyber-tech)</label>
+          <input type="text" id="proj-slug" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Brand / Subtitle</label>
+          <input type="text" id="proj-brand" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="proj-category" class="form-control">
+            <option value="systems">Management Systems</option>
+            <option value="security">Cyber & EdTech</option>
+            <option value="web">Web Solutions</option>
+            <option value="ai">AI Workflows</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Badge Label (e.g. Demo Development, Live on GitHub)</label>
+          <input type="text" id="proj-badge" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Summary</label>
+          <textarea id="proj-summary" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Features (Comma-separated)</label>
+          <textarea id="proj-features" class="form-control" placeholder="Dashboard, Real-time Alerts, Payment Integration"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Technologies Used</label>
+          <input type="text" id="proj-tech" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status Description</label>
+          <input type="text" id="proj-status" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="proj-published" checked>
+            <span class="form-label" style="margin: 0;">Published on Public Website</span>
+          </label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Certification Edit / Create Modal -->
+  <div id="cert-modal" class="admin-modal">
+    <div class="admin-modal-card">
+      <div class="modal-title-row">
+        <h3 id="modal-cert-heading">Add Credential</h3>
+        <button class="btn btn-secondary btn-sm close-modal-btn">&times;</button>
+      </div>
+      <form id="cert-form">
+        <input type="hidden" id="cert-id">
+        <div class="form-group">
+          <label class="form-label">Certificate Title</label>
+          <input type="text" id="cert-title" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Issuing Organization</label>
+          <input type="text" id="cert-issuer" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="cert-status" class="form-control">
+            <option value="verified">Verified Completed</option>
+            <option value="ongoing">Ongoing / Developing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="cert-desc" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Display Order (Integer)</label>
+          <input type="number" id="cert-order" class="form-control" value="1" min="1">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Credential</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="admin-modal">
+    <div class="admin-modal-card" style="max-width: 440px;">
+      <div class="modal-title-row">
+        <h3 style="color: var(--red-accent);"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Action</h3>
+        <button class="btn btn-secondary btn-sm close-modal-btn">&times;</button>
+      </div>
+      <p id="confirm-modal-msg" style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1.5rem;">
+        Are you sure you wish to perform this destructive action? This will be recorded in audit logs.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-action-btn">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Application Logic -->
+  <script src="admin.js"></script>
+</body>
+</html>
