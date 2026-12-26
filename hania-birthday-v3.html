@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211321"><title>Happy Birthday Hania</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#60314f,transparent 35%),#211321;color:#fff5ef;font-family:Georgia,serif}main{min-height:100vh;display:grid;place-items:center;padding:18px}.page{width:min(760px,100%);min-height:92vh;display:grid;place-items:center}.card{width:100%;padding:clamp(22px,5vw,46px);text-align:center;border:1px solid #ffffff35;border-radius:26px;background:#ffffff0d;box-shadow:0 20px 65px #0005}.eyebrow{font:700 11px Arial;letter-spacing:.2em;color:#f6d58c;text-transform:uppercase}h1{font-size:clamp(44px,10vw,82px);line-height:1;color:#f6d58c}h1 span{display:block;color:#ff9fc8;font-style:italic}h2{font-size:clamp(30px,6vw,48px);color:#ff9fc8}.muted{font:15px/1.8 Arial;color:#f5dce9;max-width:560px;margin:18px auto 24px}button{border:0;border-radius:30px;padding:13px 22px;margin:6px;background:linear-gradient(100deg,#ff9fc8,#f6d58c);color:#34182b;font-weight:bold;cursor:pointer}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff44}.music{background:#3b2342;color:#ffe6f0;border:1px solid #ff9fc8;font-size:14px}.gift,.cake,.doctor{font-size:80px;margin:20px}.hidden{display:none!important}.urdu{direction:rtl;font-size:clamp(22px,4.6vw,29px);line-height:2.1;color:#ffe1ed}.paper{background:#fff3e9;color:#4c2a3d;padding:24px;border-radius:18px;text-align:left;line-height:1.85;margin:20px auto}.paper h3{text-align:center;color:#a84370}.paper .urdu{text-align:center;color:#874263}.poem{border:1px solid #ffffff25;background:#ffffff0b;border-radius:18px;padding:18px;margin:14px auto}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}.tile{border:1px solid #ffffff24;background:#ffffff0b;border-radius:17px;padding:15px}.tile b{display:block;color:#f6d58c;margin:8px}.tile p{font:13px/1.6 Arial;color:#f3dce8}.small,.footer{font:12px Arial;color:#d8b8ca}.heart{position:fixed;bottom:-30px;animation:up 6s linear forwards;pointer-events:none}@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style></head><body><main>
+<section class="page" id="home"><div class="card"><div class="eyebrow">A little surprise made just for you</div><h1>Happy Birthday <span>Hania ♡</span></h1><p class="muted">A little gift filled with warm wishes, beautiful words and a reminder to keep chasing your dreams.</p><div class="gift">🎁</div><button onclick="go('welcome');celebrate()">Open your surprise</button><br><button class="music" id="musicBtn" onclick="toggleMusic()">▶ Play “Happy Birthday, Dear Hania” ♫</button><p class="small" id="musicNote">Tap to play the birthday melody. Sound starts only when you press play.</p></div></section>
+<section class="page hidden" id="welcome"><div class="card"><div class="eyebrow">A new chapter begins</div><div class="cake">🎂</div><h2>Happy 19th Birthday!</h2><p class="muted">Hania, may your new year be full of peaceful moments, kind people, good health and wonderful achievements.</p><button onclick="go('letter')">Read your letter 💌</button><br><button class="music" onclick="toggleMusic()">♫ Play / Pause birthday music</button></div></section>
+<section class="page hidden" id="letter"><div class="card"><div class="eyebrow">A note from the heart</div><div class="paper"><h3>Dear Hania ♡</h3><p>On your birthday, I wish you courage for every challenge, patience for every long day and happiness in every little moment. Keep believing in yourself and never let a difficult day make you forget how much you can achieve.</p><p>Your dream of becoming a doctor is beautiful. May your dedication guide you towards it, and may you one day use your knowledge and kindness to make a difference in people's lives.</p><p class="urdu">تمہارے خواب حقیقت بن جائیں،<br>تمہاری محنت رنگ لے آئے۔<br>ہر قدم پر کامیابی ملے،<br>اور زندگی خوشیوں سے سج جائے۔</p><p style="text-align:right">With lots of warm wishes ♡</p></div><button onclick="go('poetry')">Read Urdu poetry 🌹</button></div></section>
+<section class="page hidden" id="poetry"><div class="card"><div class="eyebrow">A few lines for you</div><h2>تمہارے نام، حانیہ</h2><div class="poem urdu">خواب آنکھوں میں سجائے رکھنا،<br>حوصلہ دل میں جگائے رکھنا۔<br>راستے خود ہی نکل آئیں گے،<br>بس قدم آگے بڑھائے رکھنا۔</div><div class="poem urdu">ہر صبح نئی امید لے کر آئے،<br>ہر شام خوشیوں کے دیپ جلائے۔<br>تمہاری زندگی اتنی خوبصورت ہو،<br>کہ ہر دعا تمہارے حق میں مسکرائے۔</div><button onclick="go('dream')">Your doctor dream 🩺</button></div></section>
+<section class="page hidden" id="dream"><div class="card"><div class="eyebrow">A dream worth working for</div><div class="doctor">👩🏻‍⚕️</div><h2>Future Doctor Hania</h2><p class="muted">May every lesson bring you closer, every challenge make you wiser, and every success remind you that your hard work matters. Keep going, future doctor!</p><div class="tiles"><div class="tile">📚<b>Learn</b><p>One step and one lesson at a time.</p></div><div class="tile">💗<b>Care</b><p>Let kindness guide your journey.</p></div><div class="tile">⭐<b>Believe</b><p>Your dream deserves effort and hope.</p></div></div><button onclick="go('final')">Open final surprise ✨</button></div></section>
+<section class="page hidden" id="final"><div class="card"><div class="eyebrow">One last wish</div><div class="cake">🌷🎂🌷</div><h2>Keep shining, Hania!</h2><p class="urdu">اللہ کرے تمہاری زندگی سکون، صحت، محبت اور کامیابی سے بھری رہے۔<br>تمہارے تمام اچھے خواب پورے ہوں۔</p><p class="muted">Happy Birthday, Hania. Stay happy, stay blessed and keep smiling. ♡</p><button onclick="celebrate()">Celebrate again 🎉</button><button class="secondary" onclick="go('home')">Replay gift ↺</button><br><button class="music" onclick="toggleMusic()">♫ Play / Pause birthday music</button></div></section><div class="footer">A birthday keepsake made with warm wishes • GSK</div></main>
+<script>
+const pages=['home','welcome','letter','poetry','dream','final'];function go(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));scrollTo({top:0,behavior:'smooth'})}
+function celebrate(){for(let i=0;i<18;i++){let e=document.createElement('span');e.className='heart';e.textContent=['♡','✦','🌸','✨'][i%4];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*18)+'px';e.style.animationDelay=Math.random()*1.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),7000)}}
+
+/* ===== Happy Birthday — best quality piano-style music =====
+   Proper per-note scheduling, rich harmonics, soft C/G/F chord
+   accompaniment and a gentle room delay/reverb. */
+let audioCtx=null,master=null,musicTimer=null,musicPlaying=false,step=0,activeNodes=[];
+const melody=[['G4',.38],['G4',.38],['A4',.72],['G4',.72],['C5',.72],['B4',1.1],['G4',.38],['G4',.38],['A4',.72],['G4',.72],['D5',.72],['C5',1.1],['G4',.38],['G4',.38],['G5',.72],['E5',.72],['C5',.72],['B4',.72],['A4',1.1],['F5',.38],['F5',.38],['E5',.72],['C5',.72],['D5',.72],['C5',1.4]];
+const freq={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+/* Soft chords under each phrase (note index -> chord), C major key:
+   Happy birthday to you (C) ... to you (G->C) ... dear Hania (C->F->C) ... to you (G->C) */
+const chords={0:'C',4:'C',6:'G',10:'G',11:'C',12:'C',15:'F',17:'C',19:'G',24:'C'};
+const chordNotes={C:['C4','E4','G4'],G:['D4','G4','B4'],F:['F4','A4','C5']};
+
+function ensureAudio(){
+  if(audioCtx)return;
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  master=audioCtx.createGain();master.gain.value=.9;
+  const comp=audioCtx.createDynamicsCompressor();
+  master.connect(comp);comp.connect(audioCtx.destination);
+  /* gentle room: feedback delay mixed low under the dry sound */
+  const delay=audioCtx.createDelay(1);delay.delayTime.value=.27;
+  const fb=audioCtx.createGain();fb.gain.value=.32;
+  const wet=audioCtx.createGain();wet.gain.value=.16;
+  const damp=audioCtx.createBiquadFilter();damp.type='lowpass';damp.frequency.value=2200;
+  master.connect(delay);delay.connect(damp);damp.connect(fb);fb.connect(delay);
+  delay.connect(wet);wet.connect(comp);
+}
+/* Piano-like tone: fundamental + softer 2x/3x/4x harmonics, natural decay */
+function pianoTone(f,start,duration,volume){
+  const partials=[[1,1],[2,.45],[3,.18],[4,.07]];
+  const filter=audioCtx.createBiquadFilter();filter.type='lowpass';
+  filter.frequency.setValueAtTime(Math.min(f*6,6500),start);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(f*2,900),start+duration);
+  filter.connect(master);
+  partials.forEach(([mult,amp])=>{
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type=mult===1?'triangle':'sine';
+    osc.frequency.value=f*mult;
+    const peak=volume*amp;
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(peak,start+.012);
+    gain.gain.exponentialRampToValueAtTime(peak*.55,start+Math.min(.18,duration*.4));
+    gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    osc.connect(gain);gain.connect(filter);
+    osc.start(start);osc.stop(start+duration+.05);
+    activeNodes.push(osc);
+  });
+}
+function playChord(name,start,duration){
+  chordNotes[name].forEach((n,i)=>{
+    pianoTone(freq[n]/2,start+i*.06,Math.max(duration,1.6),.045);
+  });
+}
+function stopMusic(resetBtn){
+  clearTimeout(musicTimer);musicPlaying=false;
+  activeNodes.forEach(o=>{try{o.stop()}catch(e){}});activeNodes=[];
+  if(resetBtn)document.getElementById('musicBtn').textContent='▶ Play “Happy Birthday, Dear Hania” ♫';
+}
+function toggleMusic(){
+  if(musicPlaying){stopMusic(true);return}
+  ensureAudio();audioCtx.resume();
+  musicPlaying=true;step=0;activeNodes=[];
+  document.getElementById('musicBtn').textContent='Ⅱ Pause birthday music';
+  document.getElementById('musicNote').textContent='Playing the birthday melody… ♫';
+  /* schedule every note at its real duration, phrase by phrase */
+  function next(){
+    if(!musicPlaying)return;
+    if(step>=melody.length){
+      musicTimer=setTimeout(()=>{
+        stopMusic(true);
+        document.getElementById('musicNote').textContent='Birthday melody finished — play it again anytime!';
+      },600);
+      return;
+    }
+    const [name,dur]=melody[step];
+    const start=audioCtx.currentTime+.03;
+    if(chords[step])playChord(chords[step],start,dur*2.2);
+    pianoTone(freq[name],start,Math.max(dur*1.15,.55),.16);
+    step++;
+    musicTimer=setTimeout(next,dur*1000);
+  }
+  next();
+}
+</script></body></html>
