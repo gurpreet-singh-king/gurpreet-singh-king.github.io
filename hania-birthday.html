@@ -4,436 +4,561 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy Birthday, Hania</title>
-<meta name="claude:search" content="A black, gold and red birthday page for Hania, who turns 19 and dreams of becoming a doctor. Includes a cartoon doctor illustration, original Urdu poetry, a cake where you blow out the candles, and a make-a-wish button with gold confetti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0a0a0a;
-  --ink: #f4ecd8;
-  --muted: #a79a7a;
-  --gold: #d4af37;
-  --gold-hi: #f6e27a;
-  --gold-lo: #8a6a1f;
-  --red: #d7191f;
-  --red-deep: #8e0f14;
-  --rule: rgba(212, 175, 55, .3);
+  --bg: #0a0a0a; --ink: #f4ecd8; --muted: #a79a7a;
+  --gold: #d4af37; --gold-hi: #f6e27a; --gold-lo: #8a6a1f;
+  --red: #d7191f; --red-deep: #8e0f14; --rule: rgba(212, 175, 55, .3);
   color-scheme: dark;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 *, *::before, *::after { box-sizing: inherit; }
+[hidden] { display: none !important; }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--ink);
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
   font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.75;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 22px 64px; position: relative; }
+#fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
 
-/* Hero: a red band splits the page on a diagonal, with a gold hairline beside it */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 56px 0 44px;
-  isolation: isolate;
+/* Screens */
+.screen {
+  display: none; position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; padding: 48px 22px;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  left: -30%;
-  right: -30%;
-  top: 40%;
-  height: 92px;
-  background: linear-gradient(90deg, var(--red-deep), var(--red) 40%, var(--red-deep));
-  transform: rotate(-8deg);
-  z-index: -2;
+.screen.active { display: flex; animation: in .6s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+#s-start::before, #s-start::after {
+  content: ""; position: absolute; left: -30%; right: -30%; z-index: -1; transform: rotate(-8deg);
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  left: -30%;
-  right: -30%;
-  top: calc(40% - 12px);
-  height: 3px;
-  background: var(--gold);
-  transform: rotate(-8deg);
-  z-index: -1;
-}
-.hero-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-.eyebrow {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--gold-hi);
-  margin: 0;
-}
+#s-start::before { top: 38%; height: 96px; background: linear-gradient(90deg, var(--red-deep), var(--red) 40%, var(--red-deep)); }
+#s-start::after { top: calc(38% - 12px); height: 3px; background: var(--gold); }
+
+.eyebrow { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--gold-hi); margin: 0; }
 .name {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 900;
-  font-size: clamp(4.2rem, 19vw, 8rem);
-  line-height: .95;
-  letter-spacing: .01em;
-  margin: 0;
+  font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+  font-size: clamp(4.5rem, 22vw, 9rem); line-height: .95; margin: 6px 0 0;
   background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi) 30%, var(--gold) 50%, #fff1b5 65%, var(--gold-lo));
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s linear infinite;
-  text-shadow: 0 0 40px rgba(212, 175, 55, .18);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+  color: transparent; animation: shimmer 6s linear infinite;
 }
+.name.final { font-size: clamp(2.6rem, 11vw, 4.2rem); }
 @keyframes shimmer { to { background-position: -220% 0; } }
-.urdu-title {
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
-  font-size: 1.85rem;
-  line-height: 2.1;
-  color: var(--gold-hi);
-  direction: rtl;
-  text-align: start;
-  margin: 6px 0 0;
+.urdu-title { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif; font-size: 1.8rem; line-height: 2.1; color: var(--gold-hi); direction: rtl; margin: 6px 0 0; }
+.hint { color: var(--muted); margin: 0 0 14px; }
+.msg { color: var(--gold-hi); min-height: 1.6em; margin: 14px 0 0; font-weight: 600; }
+.wish-text { max-width: 36ch; line-height: 1.8; margin: 14px 0 0; }
+.poem-line { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; color: var(--gold-hi); font-size: 1.4rem; line-height: 2.3; margin: 14px 0 0; }
+h2 { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; color: var(--gold-hi); margin: 0; }
+
+.btn {
+  font: inherit; font-weight: 700; letter-spacing: .02em; color: #0a0a0a; cursor: pointer;
+  background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi), var(--gold));
+  border: 0; border-radius: 2px; padding: 14px 30px; margin-top: 22px;
 }
-.sub { color: var(--muted); margin: 10px 0 0; max-width: 30ch; }
-.girl { flex: 0 1 200px; margin-left: auto; position: relative; z-index: 1; }
-.girl svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(212, 175, 55, .28)); }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.ghost { background: transparent; color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
+button:focus-visible, .gift:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+
+/* Welcome + profile */
+.card {
+  position: relative; width: min(340px, 100%); margin-top: 18px; padding: 24px 22px;
+  border: 1px solid var(--gold); background: linear-gradient(180deg, #120f08, #0a0a0a);
+}
+.card::before, .card::after { content: ""; position: absolute; width: 56px; height: 56px; border: 0 solid var(--red); }
+.card::before { top: -4px; left: -4px; border-top-width: 4px; border-left-width: 4px; }
+.card::after { bottom: -4px; right: -4px; border-bottom-width: 4px; border-right-width: 4px; }
+.avatar { width: 160px; margin: 0 auto; }
+.avatar.small { width: 130px; }
+.avatar svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 20px rgba(212, 175, 55, .28)); }
 .balloon { animation: float 4.5s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-.big-num {
-  position: absolute;
-  right: -4px;
-  bottom: -26px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 900;
-  font-size: 11rem;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--gold);
-  opacity: .35;
-  pointer-events: none;
-  z-index: -1;
+dl { margin: 14px 0 0; text-align: left; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+dt { color: var(--muted); }
+dd { margin: 0; color: var(--gold-hi); font-weight: 600; }
+
+/* Gift */
+.gift { position: relative; width: 200px; height: 190px; margin: 10px auto; cursor: pointer; }
+.g-body {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 130px; box-sizing: border-box;
+  background: linear-gradient(90deg, var(--red-deep), var(--red) 50%, var(--red-deep));
+  border: 2px solid var(--gold);
+}
+.g-body::after, .g-lid::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 20px; margin-left: -10px; background: var(--gold);
+}
+.g-lid {
+  position: absolute; left: -8px; right: -8px; top: 40px; height: 46px; box-sizing: border-box;
+  background: linear-gradient(90deg, var(--red-deep), var(--red) 50%, var(--red-deep));
+  border: 2px solid var(--gold); transition: transform .7s ease;
+}
+.g-glow {
+  position: absolute; inset: -60px; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(circle, rgba(246, 226, 122, .7), transparent 60%);
+}
+.gift.shake { animation: shake .5s; }
+.gift.open .g-lid { transform: translate(-40px, -70px) rotate(-24deg); }
+.gift.open .g-glow { opacity: 1; }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(5deg); } }
+
+/* Cake */
+.cake-stage { position: relative; width: 240px; max-width: 80%; margin: 10px auto 6px; }
+.cake-stage svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 24px rgba(212, 175, 55, .25)); }
+.half { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.cake-stage.cut .half.l { transform: translate(-14px, 4px) rotate(-3deg); }
+.cake-stage.cut .half.r { transform: translate(14px, 4px) rotate(3deg); }
+.cutline {
+  position: absolute; top: -8%; bottom: -8%; left: 50%; width: 3px; margin-left: -1.5px;
+  background: var(--gold); box-shadow: 0 0 12px var(--gold); transform: scaleY(0); opacity: 0;
+}
+.cake-stage.cutting .cutline { animation: cut .6s ease forwards; }
+@keyframes cut { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Arrow range */
+.range { position: relative; width: 300px; height: 300px; max-width: 100%; }
+.target {
+  position: absolute; left: 75px; top: 75px; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, var(--red) 0 16%, #0a0a0a 16% 32%, var(--gold) 32% 48%, #0a0a0a 48% 64%, var(--red) 64% 80%, #0a0a0a 80% 92%, var(--gold) 92%);
+  box-shadow: 0 0 30px rgba(212, 175, 55, .25);
+}
+.arrow {
+  position: absolute; left: 148px; top: 190px; width: 4px; height: 120px; border-radius: 2px;
+  background: linear-gradient(var(--gold-hi), var(--gold));
+}
+.arrow::before {
+  content: ""; position: absolute; top: -12px; left: -4px;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 12px solid var(--gold-hi);
+}
+.arrow::after {
+  content: ""; position: absolute; bottom: -2px; left: -6px;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 14px solid var(--red);
 }
 
-/* Sections */
-.block { border-top: 1px solid var(--rule); padding: 44px 0; position: relative; }
-h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--gold-hi);
-  margin: 0 0 14px;
-  line-height: 1.2;
+/* Candles */
+.candles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 9px; max-width: 340px; margin: 24px auto 6px; }
+.candle {
+  position: relative; width: 12px; height: 52px; padding: 0; border: 0; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-lo));
 }
-.split-bar {
-  display: block;
-  width: 110px;
-  height: 6px;
-  background: var(--red);
-  transform: skewX(-22deg);
-  margin: 0 0 20px;
-  box-shadow: 14px 0 0 var(--gold);
+.candle::before { content: ""; position: absolute; top: -4px; left: 5px; width: 2px; height: 4px; background: #0a0a0a; }
+.candle .flame {
+  position: absolute; top: -24px; left: 50%; width: 10px; height: 18px; margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle at 50% 70%, #fff1b5, #ff6a1a 60%, rgba(215, 25, 31, 0));
 }
-.split-bar.center { margin-left: auto; margin-right: auto; }
-p { margin: 0 0 12px; }
-.values { color: var(--gold); font-weight: 600; letter-spacing: .02em; }
-
-/* Poem: gold frame with red corner splits */
-.poem-sec { text-align: center; }
-.urdu-h {
-  font-family: "Noto Nastaliq Urdu", serif;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 2;
-  direction: rtl;
-  margin: 0;
-}
-.frame {
-  position: relative;
-  margin: 18px 0 0;
-  padding: 36px 22px;
-  border: 1px solid var(--gold);
-  background: linear-gradient(180deg, #120f08, #0a0a0a);
-}
-.frame::before, .frame::after {
-  content: "";
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0 solid var(--red);
-}
-.frame::before { top: -4px; left: -4px; border-top-width: 4px; border-left-width: 4px; }
-.frame::after { bottom: -4px; right: -4px; border-bottom-width: 4px; border-right-width: 4px; }
-.poem {
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
-  direction: rtl;
-  font-size: 1.35rem;
-  line-height: 2.5;
-  color: var(--ink);
-}
-.couplet { margin: 14px 0; }
-.couplet:nth-child(odd) { color: var(--gold-hi); }
-.poem-note { color: var(--muted); font-size: .85rem; margin: 16px 0 0; }
-
-/* Wish */
-.wish { text-align: center; }
-.wish p { color: var(--muted); }
-#cake {
-  display: block;
-  width: 210px;
-  max-width: 72%;
-  height: auto;
-  margin: 12px auto 16px;
-  cursor: pointer;
-  filter: drop-shadow(0 0 24px rgba(212, 175, 55, .25));
-}
-#cake:focus-visible, #wishBtn:focus-visible, #sender:focus-visible {
-  outline: 2px solid var(--gold-hi);
-  outline-offset: 4px;
-}
-.flame { transform-box: fill-box; transform-origin: center; animation: flick .7s ease-in-out infinite alternate; }
-@keyframes flick { to { transform: scaleY(1.2) scaleX(.9); } }
-#wishBtn {
-  font: inherit;
-  font-weight: 700;
-  letter-spacing: .02em;
-  color: #0a0a0a;
-  background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi), var(--gold));
-  border: 0;
-  border-radius: 2px;
-  padding: 13px 30px;
-  cursor: pointer;
-}
-#wishBtn:hover { filter: brightness(1.08); }
-#wishBtn:active { transform: scale(.97); }
-#wishMsg {
-  font-family: "Noto Nastaliq Urdu", serif;
-  font-size: 1.5rem;
-  direction: rtl;
-  color: var(--gold-hi);
-  margin: 18px 0 0;
-  min-height: 2.4em;
-  opacity: 0;
-  transition: opacity .6s ease;
-}
-#wishMsg.show { opacity: 1; }
-
-/* Sign-off */
-footer.block { text-align: center; }
-footer label { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
-#sender {
-  font: inherit;
-  width: min(260px, 100%);
-  padding: 10px 4px;
-  border: 0;
-  border-bottom: 2px solid var(--red);
-  background: transparent;
-  color: var(--gold-hi);
-  text-align: center;
-  outline: none;
-}
-#sender::placeholder { color: var(--muted); }
-#sender:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
-.signature { margin: 16px 0 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }
-
-#confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
-.piece {
-  position: absolute;
-  top: -24px;
-  width: 9px;
-  height: 14px;
-  border-radius: 1px;
-  animation: fall linear forwards;
-}
-@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+.candle.lit .flame { opacity: 1; animation: flick .6s ease-in-out infinite alternate; }
+@keyframes flick { to { transform: scale(1.12, .88); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .balloon, .flame, .name { animation: none; }
-  .piece { display: none; }
-  #wishMsg { transition: none; }
-}
-@media (max-width: 480px) {
-  .hero-inner { justify-content: center; text-align: center; }
-  .girl { margin: 0 auto; }
-  .urdu-title { text-align: center; }
-  .sub { margin-left: auto; margin-right: auto; }
-  .big-num { font-size: 8rem; }
-  .frame { padding: 30px 14px; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div id="confetti" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<main class="wrap">
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow">Happy 19th Birthday</p>
-        <h1 class="name">Hania</h1>
-        <p class="urdu-title">سالگرہ مبارک ہو، ہانیہ</p>
-        <p class="sub">Nineteen, and already on her way to a white coat. Today is all yours.</p>
-      </div>
+<!-- Cartoon girl, reused in profile and final screen -->
+<template id="girl-tpl">
+  <svg viewBox="0 0 260 350" role="img" aria-label="Cartoon girl in a black doctor's coat with gold trim and a stethoscope, holding a red balloon">
+    <g class="balloon">
+      <path d="M217 121 L222 128 L227 121 Z" fill="#d7191f"/>
+      <ellipse cx="222" cy="92" rx="24" ry="30" fill="#d7191f"/>
+      <ellipse cx="214" cy="80" rx="6" ry="9" fill="#fff" opacity=".3"/>
+      <path d="M222 128 Q214 150 204 168" fill="none" stroke="#d4af37" stroke-width="2"/>
+    </g>
+    <path d="M58 150 Q50 58 130 46 Q210 58 202 150 L210 236 Q130 258 50 236 Z" fill="#3b1f14"/>
+    <circle cx="130" cy="50" r="26" fill="#3b1f14"/>
+    <path d="M88 110 Q96 70 130 62" fill="none" stroke="#8a6a1f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <rect x="118" y="180" width="24" height="42" rx="10" fill="#ffdcc2"/>
+    <path d="M80 214 Q130 194 180 214 L194 336 L66 336 Z" fill="#161616" stroke="#d4af37" stroke-width="3"/>
+    <path d="M114 208 L130 262 L146 208 Z" fill="#d7191f"/>
+    <path d="M102 212 Q98 272 130 278 Q162 272 158 212" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="130" cy="286" r="8" fill="#8a6a1f" stroke="#d4af37" stroke-width="3"/>
+    <rect x="150" y="236" width="34" height="16" rx="2" fill="#d4af37"/>
+    <text x="167" y="247" text-anchor="middle" font-size="8" font-weight="700" fill="#0a0a0a" font-family="Poppins, sans-serif">HANIA</text>
+    <path d="M84 222 Q60 262 70 300" fill="none" stroke="#d4af37" stroke-width="22" stroke-linecap="round"/>
+    <path d="M84 222 Q60 262 70 300" fill="none" stroke="#161616" stroke-width="16" stroke-linecap="round"/>
+    <path d="M176 222 Q200 200 204 170" fill="none" stroke="#d4af37" stroke-width="22" stroke-linecap="round"/>
+    <path d="M176 222 Q200 200 204 170" fill="none" stroke="#161616" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="70" cy="302" r="9" fill="#ffdcc2"/>
+    <circle cx="204" cy="170" r="9" fill="#ffdcc2"/>
+    <circle cx="68" cy="136" r="9" fill="#ffdcc2"/>
+    <circle cx="192" cy="136" r="9" fill="#ffdcc2"/>
+    <ellipse cx="130" cy="130" rx="62" ry="66" fill="#ffe0cc"/>
+    <path d="M66 122 Q66 52 130 50 Q194 52 194 122 Q184 94 156 86 Q138 100 118 88 Q92 96 66 122 Z" fill="#3b1f14"/>
+    <g transform="translate(164 72)">
+      <circle cx="-6" r="5" fill="#d7191f"/><circle cx="6" r="5" fill="#d7191f"/>
+      <circle cy="-6" r="5" fill="#d7191f"/><circle cy="6" r="5" fill="#d7191f"/>
+      <circle r="3" fill="#f6e27a"/>
+    </g>
+    <path d="M98 116 Q106 110 114 116" fill="none" stroke="#3b1f14" stroke-width="3" stroke-linecap="round"/>
+    <path d="M146 116 Q154 110 162 116" fill="none" stroke="#3b1f14" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="106" cy="134" rx="9" ry="11" fill="#0a0a0a"/>
+    <ellipse cx="154" cy="134" rx="9" ry="11" fill="#0a0a0a"/>
+    <circle cx="109" cy="130" r="3.5" fill="#fff"/>
+    <circle cx="157" cy="130" r="3.5" fill="#fff"/>
+    <ellipse cx="90" cy="152" rx="10" ry="6" fill="#ff8fb1" opacity=".6"/>
+    <ellipse cx="170" cy="152" rx="10" ry="6" fill="#ff8fb1" opacity=".6"/>
+    <path d="M119 155 Q130 172 141 155 Z" fill="#8e0f14" stroke="#d7191f" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="340" rx="18" ry="8" fill="#d7191f"/>
+    <ellipse cx="160" cy="340" rx="18" ry="8" fill="#d7191f"/>
+  </svg>
+</template>
 
-      <div class="girl">
-        <svg viewBox="0 0 260 350" role="img" aria-label="Cartoon girl in a black doctor's coat with gold trim and a stethoscope, holding a red balloon">
-          <g class="balloon">
-            <path d="M217 121 L222 128 L227 121 Z" fill="#d7191f"/>
-            <ellipse cx="222" cy="92" rx="24" ry="30" fill="#d7191f"/>
-            <ellipse cx="214" cy="80" rx="6" ry="9" fill="#fff" opacity=".3"/>
-            <path d="M222 128 Q214 150 204 168" fill="none" stroke="#d4af37" stroke-width="2"/>
-          </g>
-          <path d="M58 150 Q50 58 130 46 Q210 58 202 150 L210 236 Q130 258 50 236 Z" fill="#3b1f14"/>
-          <circle cx="130" cy="50" r="26" fill="#3b1f14"/>
-          <path d="M88 110 Q96 70 130 62" fill="none" stroke="#8a6a1f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-          <rect x="118" y="180" width="24" height="42" rx="10" fill="#ffdcc2"/>
-          <path d="M80 214 Q130 194 180 214 L194 336 L66 336 Z" fill="#161616" stroke="#d4af37" stroke-width="3"/>
-          <path d="M114 208 L130 262 L146 208 Z" fill="#d7191f"/>
-          <path d="M102 212 Q98 272 130 278 Q162 272 158 212" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="130" cy="286" r="8" fill="#8a6a1f" stroke="#d4af37" stroke-width="3"/>
-          <rect x="150" y="236" width="34" height="16" rx="2" fill="#d4af37"/>
-          <text x="167" y="247" text-anchor="middle" font-size="8" font-weight="700" fill="#0a0a0a" font-family="Poppins, sans-serif">HANIA</text>
-          <path d="M84 222 Q60 262 70 300" fill="none" stroke="#d4af37" stroke-width="22" stroke-linecap="round"/>
-          <path d="M84 222 Q60 262 70 300" fill="none" stroke="#161616" stroke-width="16" stroke-linecap="round"/>
-          <path d="M176 222 Q200 200 204 170" fill="none" stroke="#d4af37" stroke-width="22" stroke-linecap="round"/>
-          <path d="M176 222 Q200 200 204 170" fill="none" stroke="#161616" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="70" cy="302" r="9" fill="#ffdcc2"/>
-          <circle cx="204" cy="170" r="9" fill="#ffdcc2"/>
-          <circle cx="68" cy="136" r="9" fill="#ffdcc2"/>
-          <circle cx="192" cy="136" r="9" fill="#ffdcc2"/>
-          <ellipse cx="130" cy="130" rx="62" ry="66" fill="#ffe0cc"/>
-          <path d="M66 122 Q66 52 130 50 Q194 52 194 122 Q184 94 156 86 Q138 100 118 88 Q92 96 66 122 Z" fill="#3b1f14"/>
-          <g transform="translate(164 72)">
-            <circle cx="-6" r="5" fill="#d7191f"/><circle cx="6" r="5" fill="#d7191f"/>
-            <circle cy="-6" r="5" fill="#d7191f"/><circle cy="6" r="5" fill="#d7191f"/>
-            <circle r="3" fill="#f6e27a"/>
-          </g>
-          <path d="M98 116 Q106 110 114 116" fill="none" stroke="#3b1f14" stroke-width="3" stroke-linecap="round"/>
-          <path d="M146 116 Q154 110 162 116" fill="none" stroke="#3b1f14" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="106" cy="134" rx="9" ry="11" fill="#0a0a0a"/>
-          <ellipse cx="154" cy="134" rx="9" ry="11" fill="#0a0a0a"/>
-          <circle cx="109" cy="130" r="3.5" fill="#fff"/>
-          <circle cx="157" cy="130" r="3.5" fill="#fff"/>
-          <ellipse cx="90" cy="152" rx="10" ry="6" fill="#ff8fb1" opacity=".6"/>
-          <ellipse cx="170" cy="152" rx="10" ry="6" fill="#ff8fb1" opacity=".6"/>
-          <path d="M119 155 Q130 172 141 155 Z" fill="#8e0f14" stroke="#d7191f" stroke-width="2" stroke-linejoin="round"/>
-          <ellipse cx="100" cy="340" rx="18" ry="8" fill="#d7191f"/>
-          <ellipse cx="160" cy="340" rx="18" ry="8" fill="#d7191f"/>
-        </svg>
-      </div>
+<main>
+  <!-- 1. Start: name first -->
+  <section class="screen active" id="s-start">
+    <p class="eyebrow">A little surprise for you</p>
+    <h1 class="name">Hania</h1>
+    <p class="urdu-title">سالگرہ مبارک ہو</p>
+    <button class="btn" data-go="s-profile">Tap to begin</button>
+  </section>
+
+  <!-- 2. Welcome and profile -->
+  <section class="screen" id="s-profile">
+    <p class="hint">Welcome to your birthday world</p>
+    <h2>Welcome, <span data-bind="name"></span></h2>
+    <div class="card">
+      <div class="avatar" data-girl></div>
+      <dl>
+        <div><dt>Name</dt><dd data-bind="name"></dd></div>
+        <div><dt>Age</dt><dd data-bind="age"></dd></div>
+        <div><dt>Living in</dt><dd data-bind="living"></dd></div>
+        <div><dt>Dream</dt><dd>Become a Doctor</dd></div>
+      </dl>
     </div>
-    <span class="big-num" aria-hidden="true">19</span>
-  </header>
-
-  <section class="block">
-    <h2>Future Doctor</h2>
-    <span class="split-bar" aria-hidden="true"></span>
-    <p>Becoming a doctor is more than a degree. It is a promise to sit beside every patient with patience and a warm heart. Hania, you have the courage to walk that path, and your dream already makes the people who love you proud.</p>
-    <p class="values">Compassion, courage, discipline, hope.</p>
+    <button class="btn" data-go="s-gift">Open your gift</button>
   </section>
 
-  <section class="block poem-sec">
-    <h2 class="urdu-h">ہانیہ کے نام</h2>
-    <span class="split-bar center" aria-hidden="true"></span>
-    <div class="frame">
-      <div class="poem" lang="ur">
-        <p class="couplet">سفید کوٹ میں جب تُو مسیحا بن کے آئے گی<br>کسی بیمار کے لبوں پر دعا مسکرائے گی</p>
-        <p class="couplet">وہ ہاتھ جو آج قلم تھامے ہیں خوابوں کے لیے<br>کل کسی بیمار کی زندگی کا سہارا ہوں گے</p>
-        <p class="couplet">راتوں کو جاگ کر جو کتابیں پڑھی ہیں تُونے<br>ان کے ہر ورق پہ ماں کی دعا لکھی ہے</p>
-        <p class="couplet">کبھی جو رستہ دشوار لگے تو گھبرانا نہیں<br>صبر کا ہر پھل آخر کو میٹھا ہوتا ہے</p>
-        <p class="couplet">وہ آنسو جو تُونے سب سے چھپا کے رکھے<br>رب ہر ایک آنسو کا حساب رکھتا ہے</p>
-        <p class="couplet">عمر بھر یوں ہی مہکتی رہے مسکان تری<br>ہر برس دل سے دعا ہو کہ سدا خوش رہے تُو</p>
-        <p class="couplet">ہر خواب تیرا حقیقت کا لباس پہنے<br>تو ڈاکٹر بنے، اور دنیا تجھ پہ ناز کرے</p>
-      </div>
+  <!-- 3. Gift with fireworks -->
+  <section class="screen" id="s-gift">
+    <p class="hint">Tap the gift to open it</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">
+      <div class="g-glow"></div>
+      <div class="g-body"></div>
+      <div class="g-lid"></div>
     </div>
-    <p class="poem-note">An original nazm written for Hania's 19th birthday.</p>
+    <p class="msg" id="giftMsg"></p>
+    <button class="btn" id="giftNext" data-go="s-cake" hidden>Next: cut the cake</button>
   </section>
 
-  <section class="block wish">
-    <h2>Make a Wish</h2>
-    <span class="split-bar center" aria-hidden="true"></span>
-    <p>Tap the cake to blow out the candles.</p>
-    <svg id="cake" viewBox="0 0 200 160" role="button" tabindex="0" aria-label="Cake with 19 on it. Tap to blow out the candles.">
-      <ellipse cx="100" cy="146" rx="90" ry="10" fill="#8a6a1f" opacity=".8"/>
-      <rect x="28" y="92" width="144" height="50" rx="6" fill="#b11218"/>
-      <path d="M28 92 H172 V100 Q160 116 148 100 Q136 116 124 100 Q112 116 100 100 Q88 116 76 100 Q64 116 52 100 Q40 116 28 100 Z" fill="#d4af37"/>
-      <rect x="52" y="60" width="96" height="36" rx="6" fill="#d4af37"/>
-      <path d="M52 60 H148 V66 Q140 76 132 66 Q124 76 116 66 Q108 76 100 66 Q92 76 84 66 Q76 76 68 66 Q60 76 52 66 Z" fill="#f6e27a"/>
-      <text x="100" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#0a0a0a" font-family="Playfair Display, Georgia, serif">19</text>
-      <g fill="#f6e27a" stroke="#d4af37" stroke-width="1">
-        <rect x="57" y="36" width="6" height="26" rx="1"/>
-        <rect x="77" y="36" width="6" height="26" rx="1"/>
-        <rect x="97" y="36" width="6" height="26" rx="1"/>
-        <rect x="117" y="36" width="6" height="26" rx="1"/>
-        <rect x="137" y="36" width="6" height="26" rx="1"/>
-      </g>
-      <g>
-        <ellipse class="flame" cx="60" cy="30" rx="4" ry="7" fill="#ff6a1a"/>
-        <ellipse class="flame" cx="80" cy="30" rx="4" ry="7" fill="#ff6a1a"/>
-        <ellipse class="flame" cx="100" cy="30" rx="4" ry="7" fill="#ff6a1a"/>
-        <ellipse class="flame" cx="120" cy="30" rx="4" ry="7" fill="#ff6a1a"/>
-        <ellipse class="flame" cx="140" cy="30" rx="4" ry="7" fill="#ff6a1a"/>
-      </g>
-    </svg>
-    <button id="wishBtn" type="button">Make a wish</button>
-    <p id="wishMsg">آپ کی ہر دعا قبول ہو، ہانیہ</p>
+  <!-- 4. Cake -->
+  <section class="screen" id="s-cake">
+    <p class="hint">Cut the cake and make a wish</p>
+    <div class="cake-stage">
+      <svg viewBox="0 0 200 170" role="img" aria-label="Birthday cake">
+        <ellipse cx="100" cy="150" rx="92" ry="11" fill="#8a6a1f"/>
+        <g class="half l">
+          <rect x="28" y="100" width="72" height="46" rx="6" fill="#b11218"/>
+          <path d="M28 100 Q40 112 52 100 Q64 112 76 100 Q88 112 100 100 V106 H28 Z" fill="#f6e27a"/>
+          <rect x="52" y="64" width="48" height="38" rx="6" fill="#d4af37"/>
+        </g>
+        <g class="half r">
+          <rect x="100" y="100" width="72" height="46" rx="6" fill="#b11218"/>
+          <path d="M100 100 Q112 112 124 100 Q136 112 148 100 Q160 112 172 100 V106 H100 Z" fill="#f6e27a"/>
+          <rect x="100" y="64" width="48" height="38" rx="6" fill="#d4af37"/>
+        </g>
+      </svg>
+      <div class="cutline"></div>
+    </div>
+    <button class="btn" id="cutBtn">Cut the cake</button>
+    <button class="btn ghost" id="cakeNext" data-go="s-arrow" hidden>Next: arrow challenge</button>
   </section>
 
-  <footer class="block">
-    <label for="sender">Who is this from?</label>
-    <input id="sender" maxlength="30" placeholder="Type your name" autocomplete="off">
-    <p class="signature">With love, <span id="signName">your friend</span></p>
-  </footer>
+  <!-- 5. Arrow game -->
+  <section class="screen" id="s-arrow">
+    <p class="hint">Hit the bullseye. You have 3 arrows.</p>
+    <div class="range" id="range">
+      <div class="target" id="target"></div>
+    </div>
+    <p class="msg" id="arrowMsg"></p>
+    <button class="btn" id="shootBtn">Shoot</button>
+    <button class="btn ghost" id="arrowNext" data-go="s-candles" hidden>Next: light the candles</button>
+  </section>
+
+  <!-- 6. Candles -->
+  <section class="screen" id="s-candles">
+    <p class="hint">Tap each candle to light it</p>
+    <div class="candles" id="candles"></div>
+    <p class="msg" id="candleCount"></p>
+    <button class="btn" id="candleNext" data-go="s-final" hidden>Make your wish</button>
+  </section>
+
+  <!-- 7. Final wish -->
+  <section class="screen" id="s-final">
+    <div class="avatar small" data-girl></div>
+    <h1 class="name final">Happy Birthday, Hania!</h1>
+    <p class="urdu-title">سالگرہ مبارک ہو، ہانیہ</p>
+    <p class="wish-text">I wish you a year full of health, peace and success. May every dream you carry come true, and may you wear that white coat with pride, healing people with the same kindness you show everyone.</p>
+    <p class="poem-line">ہر خواب تیرا حقیقت کا لباس پہنے<br>تو ڈاکٹر بنے، اور دنیا تجھ پہ ناز کرے</p>
+    <button class="btn ghost" data-go="s-start">Watch again</button>
+  </section>
 </main>
 
 <script>
 (function () {
-  var colors = ['#d4af37', '#f6e27a', '#d7191f', '#8e0f14', '#fff1b5'];
-  var layer = document.getElementById('confetti');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Edit these details if needed
+  var CONFIG = { name: 'Hania', age: 19, living: 'Sindh' };
 
-  function burst(n) {
-    if (reduce) return;
+  /* ---------- Sound: generated in the browser, no files needed ---------- */
+  var AC = null;
+  function audio() {
+    if (!AC) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      AC = new C();
+    }
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function env(g, t, dur, vol) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  }
+  function tone(f, dur, o) {
+    o = o || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime + (o.delay || 0);
+    var osc = a.createOscillator(), g = a.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(f, t);
+    if (o.slide) osc.frequency.exponentialRampToValueAtTime(f * o.slide, t + dur);
+    osc.connect(g); g.connect(a.destination);
+    env(g, t, dur, o.vol || 0.2);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function noise(dur, o) {
+    o = o || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime + (o.delay || 0), len = Math.floor(a.sampleRate * dur);
+    var buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = a.createBufferSource(); src.buffer = buf;
+    var f = a.createBiquadFilter(); f.type = 'lowpass';
+    f.frequency.setValueAtTime(o.freq || 800, t);
+    if (o.sweep) f.frequency.exponentialRampToValueAtTime(o.sweep, t + dur);
+    var g = a.createGain();
+    src.connect(f); f.connect(g); g.connect(a.destination);
+    env(g, t, dur, o.vol || 0.3);
+    src.start(t); src.stop(t + dur + 0.05);
+  }
+  var SFX = {
+    boom: function () { noise(1.4, { vol: 0.8, freq: 400, sweep: 60 }); tone(70, 1.2, { vol: 0.5, slide: 0.4 }); },
+    whistle: function () { tone(900, 0.6, { vol: 0.06, slide: 3 }); },
+    pop: function () { tone(880, 0.12, { type: 'square', vol: 0.08, slide: 0.5 }); },
+    slice: function () { noise(0.4, { vol: 0.35, freq: 3000, sweep: 600 }); },
+    whoosh: function () { noise(0.6, { vol: 0.3, freq: 500, sweep: 1800 }); },
+    twang: function () { tone(330, 0.35, { type: 'sawtooth', vol: 0.1, slide: 0.5 }); },
+    ding: function () {
+      tone(1046, 0.8, { vol: 0.22 });
+      tone(1568, 0.8, { vol: 0.14, delay: 0.06 });
+      tone(2093, 1, { vol: 0.1, delay: 0.12 });
+    },
+    jingle: function () {
+      var n = [523, 659, 784, 1047, 784, 1047, 1319];
+      n.forEach(function (f, i) { tone(f, 0.35, { type: 'triangle', vol: 0.18, delay: i * 0.18 }); });
+      tone(1047, 1.4, { type: 'triangle', vol: 0.2, delay: n.length * 0.18 });
+    }
+  };
+
+  /* ---------- Particles: fireworks and confetti ---------- */
+  var cv = document.getElementById('fx'), cx = cv.getContext('2d'), parts = [];
+  var PAL = ['#d4af37', '#f6e27a', '#d7191f', '#fff1b5', '#ff6a1a'];
+  function resize() {
+    var r = window.devicePixelRatio || 1;
+    cv.width = innerWidth * r; cv.height = innerHeight * r;
+    cx.setTransform(r, 0, 0, r, 0, 0);
+  }
+  addEventListener('resize', resize); resize();
+
+  function burst(x, y, n, speed) {
+    n = n || 70; speed = speed || 5;
     for (var i = 0; i < n; i++) {
-      var p = document.createElement('i');
-      p.className = 'piece';
-      p.style.left = (Math.random() * 100) + 'vw';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
-      p.style.animationDelay = (Math.random() * 0.5) + 's';
-      layer.appendChild(p);
-      setTimeout(function (el) { el.remove(); }.bind(null, p), 6000);
+      var a = Math.random() * Math.PI * 2, s = Math.random() * speed + 1;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: PAL[i % PAL.length], r: Math.random() * 2 + 1.5 });
     }
   }
-
-  var cake = document.getElementById('cake');
-  var lit = true;
-  function toggleCandles() {
-    lit = !lit;
-    document.querySelectorAll('.flame').forEach(function (f) {
-      f.style.opacity = lit ? 1 : 0;
-    });
-    if (!lit) burst(50);
+  function rain(n) {
+    for (var i = 0; i < n; i++) {
+      parts.push({ x: Math.random() * innerWidth, y: -10, vx: (Math.random() - 0.5) * 1.2, vy: Math.random() * 2 + 1.5, life: 1.4, c: PAL[i % PAL.length], r: 3, rect: true, rot: Math.random() * 6 });
+    }
   }
-  cake.addEventListener('click', toggleCandles);
-  cake.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCandles(); }
+  function launch() {
+    var x = innerWidth * (0.1 + Math.random() * 0.8);
+    var ty = innerHeight * (0.18 + Math.random() * 0.35);
+    parts.push({ rocket: true, x: x, y: innerHeight, ty: ty, vy: -(innerHeight - ty) / 40, c: '#fff1b5', r: 2, life: 1 });
+    SFX.whistle();
+  }
+  function fireworks(count) {
+    var k = 0;
+    var id = setInterval(function () { launch(); if (++k >= count) clearInterval(id); }, 420);
+  }
+  function frame() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    var cur = parts; parts = [];
+    for (var i = 0; i < cur.length; i++) {
+      var p = cur[i];
+      if (p.rocket) {
+        p.y += p.vy;
+        cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+        if (p.y <= p.ty) { burst(p.x, p.y, 80, 5.5); SFX.boom(); }
+        else parts.push(p);
+        continue;
+      }
+      p.vy += 0.08; p.vx *= 0.985; p.x += p.vx; p.y += p.vy;
+      p.life -= p.rect ? 0.004 : 0.014;
+      if (p.life <= 0 || p.y > innerHeight + 20) continue;
+      cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c;
+      if (p.rect) {
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot += 0.1);
+        cx.fillRect(-p.r, -p.r * 1.6, p.r * 2, p.r * 3.2); cx.restore();
+      } else {
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+      }
+      parts.push(p);
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* ---------- Screens ---------- */
+  function go(id) {
+    audio();
+    document.querySelectorAll('.screen').forEach(function (s) {
+      s.classList.toggle('active', s.id === id);
+    });
+    window.scrollTo(0, 0);
+    if (id === 's-final') { SFX.jingle(); fireworks(8); rain(150); }
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-go')); });
   });
 
-  document.getElementById('wishBtn').addEventListener('click', function () {
-    burst(90);
-    document.getElementById('wishMsg').classList.add('show');
+  // Fill in the cartoon and the details
+  var tpl = document.getElementById('girl-tpl');
+  document.querySelectorAll('[data-girl]').forEach(function (el) {
+    el.appendChild(tpl.content.cloneNode(true));
+  });
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    el.textContent = CONFIG[el.getAttribute('data-bind')];
   });
 
-  var sender = document.getElementById('sender');
-  sender.addEventListener('input', function () {
-    document.getElementById('signName').textContent = sender.value.trim() || 'your friend';
+  /* ---------- Gift ---------- */
+  var gift = document.getElementById('gift'), giftOpened = false;
+  function openGift() {
+    if (giftOpened) return;
+    giftOpened = true; audio();
+    gift.classList.add('shake');
+    setTimeout(function () {
+      gift.classList.remove('shake');
+      gift.classList.add('open');
+      SFX.pop();
+      fireworks(7);
+      document.getElementById('giftMsg').textContent = 'Surprise! Happy Birthday, ' + CONFIG.name + '!';
+      document.getElementById('giftNext').hidden = false;
+    }, 600);
+  }
+  gift.addEventListener('click', openGift);
+  gift.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); }
   });
+
+  /* ---------- Cake ---------- */
+  var stage = document.querySelector('.cake-stage'), cakeCut = false;
+  document.getElementById('cutBtn').addEventListener('click', function () {
+    if (cakeCut) return;
+    cakeCut = true; audio();
+    this.disabled = true;
+    stage.classList.add('cutting');
+    setTimeout(function () {
+      SFX.slice();
+      stage.classList.add('cut');
+      var r = stage.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 90, 6);
+      SFX.ding();
+      document.getElementById('cakeNext').hidden = false;
+    }, 550);
+  });
+
+  /* ---------- Arrow game ---------- */
+  var range = document.getElementById('range'), target = document.getElementById('target');
+  var msg = document.getElementById('arrowMsg');
+  var shots = 0, arrowDone = false, SWING = 70;
+  (function track() {
+    var t = performance.now();
+    target.style.transform = 'translateX(' + (SWING * Math.sin(t / 550)).toFixed(1) + 'px)';
+    requestAnimationFrame(track);
+  })();
+  function shoot() {
+    if (arrowDone || shots >= 3) return;
+    shots++; audio(); SFX.whoosh();
+    var impact = performance.now() + 400;
+    var predicted = SWING * Math.sin(impact / 550);          // where the target will be
+    var aim = predicted + (Math.random() * 2 - 1) * 60;      // your shot is a little unsteady
+    var hit = Math.abs(aim - predicted) <= 34;
+    var el = document.createElement('div');
+    el.className = 'arrow';
+    el.style.transition = 'transform .4s ease-out';
+    range.appendChild(el);
+    void el.offsetWidth;
+    el.style.transform = 'translate(' + aim.toFixed(1) + 'px, -28px)';
+    setTimeout(function () {
+      if (hit) {
+        arrowDone = true;
+        SFX.ding();
+        msg.textContent = 'Bullseye! Hania, you never miss.';
+        var r = range.getBoundingClientRect();
+        burst(r.left + 150, r.top + 150, 90, 6);
+      } else {
+        SFX.twang();
+        var left = 3 - shots;
+        msg.textContent = left > 0
+          ? 'Almost! ' + left + ' arrow' + (left > 1 ? 's' : '') + ' left.'
+          : 'Good effort! Let us move on.';
+      }
+      if (arrowDone || shots >= 3) document.getElementById('arrowNext').hidden = false;
+    }, 420);
+  }
+  document.getElementById('shootBtn').addEventListener('click', shoot);
+
+  /* ---------- Candles ---------- */
+  var candles = document.getElementById('candles'), litCount = 0, TOTAL = 19;
+  for (var i = 0; i < TOTAL; i++) {
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'candle';
+    c.setAttribute('aria-label', 'Candle ' + (i + 1));
+    c.innerHTML = '<span class="flame"></span>';
+    c.addEventListener('click', lightCandle);
+    candles.appendChild(c);
+  }
+  function lightCandle() {
+    if (this.classList.contains('lit')) return;
+    this.classList.add('lit'); litCount++;
+    audio(); SFX.pop();
+    var r = this.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, 14, 3);
+    var t = document.getElementById('candleCount');
+    if (litCount < TOTAL) {
+      t.textContent = litCount + ' of ' + TOTAL + ' candles lit';
+    } else {
+      t.textContent = 'All ' + TOTAL + ' candles are lit! Now make your wish.';
+      SFX.ding();
+      document.getElementById('candleNext').hidden = false;
+    }
+  }
 })();
 </script>
 </body>
