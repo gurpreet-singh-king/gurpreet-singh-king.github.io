@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shafiq Medical Center &amp; Dental Clinic | Dewana Baba, Buner</title>
+<meta name="description" content="Shafiq Medical Center &amp; Dental Clinic in Dewana Baba, Buner. Checkups, cleaning, fillings, root canal, implants, braces, whitening and more. Book online.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1e6b47; --green-deep:#123f2b; --green-mist:#e9f2ec;
+  --brown:#6b4423; --brown-mist:#f6efe7;
+  --red:#b3262e; --cream:#fffdf8; --ink:#1c2a22; --muted:#5b6a61;
+  --line:#d6e2d9; --radius:18px;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:16px}
+img,svg{max-width:100%;display:block}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,92%);margin:0 auto}
+section{padding:88px 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0 0 .5em;font-weight:700;color:var(--green-deep)}
+h1{font-size:clamp(2.4rem,5.2vw,4.1rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);letter-spacing:-.01em}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
+.kicker{display:block;font-weight:600;color:var(--red);font-size:.95rem;margin-bottom:.6em}
+.muted{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;border:2px solid transparent;background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-line{background:transparent;border-color:rgba(255,255,255,.8);color:#fff}
+.btn-green{background:var(--green)}
+.btn-brown{background:var(--brown)}
+.btn-wa{background:#1f8f4e}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--green-deep);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0;position:relative}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;line-height:1.15}
+.brand img{width:46px;height:46px}
+.brand b{font-family:var(--serif);font-size:1.12rem;display:block}
+.brand small{font-size:.8rem;opacity:.85}
+.menu{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.menu a{color:#fff;text-decoration:none;font-size:.96rem;opacity:.92}
+.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.menu-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.nav .btn{padding:10px 18px;font-size:.95rem}
+
+/* hero */
+.hero{background:linear-gradient(128deg,var(--green-deep) 0%,var(--green) 34%,var(--brown) 72%,var(--red) 100%);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero .kicker{color:#ffd7d2}
+.hero .lead{color:rgba(255,255,255,.9)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hours{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.hours img{width:96px;margin:0 0 8px}
+.hours h3{margin-bottom:12px}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours-table td+td{text-align:right;font-weight:700}
+.closed{color:var(--red)!important}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.points{display:grid;gap:18px;margin-top:8px}
+.point{border-left:4px solid var(--green);padding:6px 0 6px 18px}
+.point:nth-child(2){border-color:var(--red)}
+.point:nth-child(3){border-color:var(--brown)}
+.point h3{font-size:1.15rem;margin-bottom:.2em}
+.point p{margin:0;color:var(--muted)}
+
+/* doctors */
+.team{background:var(--green-mist)}
+.doctors{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:34px}
+.doc{background:var(--cream);border-radius:var(--radius);padding:30px;display:flex;gap:22px;align-items:flex-start;box-shadow:0 14px 34px rgba(18,63,43,.08)}
+.avatar{flex:0 0 84px;height:84px;border-radius:24px;background:linear-gradient(140deg,var(--green),var(--brown));color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.9rem;font-weight:700}
+.doc.alt .avatar{background:linear-gradient(140deg,var(--red),var(--brown))}
+.role{color:var(--red);font-weight:700;margin:0 0 .6em}
+.quals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.qual{background:var(--green-mist);color:var(--green-deep);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.social{font-weight:700}
+
+/* services */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.svc h3{font-size:1.12rem;padding-bottom:10px;border-bottom:2px solid var(--green-mist);margin-bottom:12px}
+.svc:nth-child(3n+2) h3{border-color:#f3dcd9}
+.svc:nth-child(3n) h3{border-color:#eadccf}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{padding:6px 0;color:var(--ink);font-size:.97rem}
+.svc li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:10px;vertical-align:middle}
+
+/* gallery */
+.gallery-band{background:var(--brown-mist)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:14px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .art{position:absolute;inset:0;display:grid;place-items:center;opacity:.22}
+.tile .art svg{width:46%;height:auto;fill:#fff}
+.tile span{position:relative;font-weight:700;font-size:.95rem;background:rgba(18,63,43,.72);padding:5px 11px;border-radius:9px}
+.gallery-note{margin-top:18px;font-size:.92rem;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.info p{margin-bottom:.6em}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 26px}
+.phone-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.phone-card b{display:block;font-size:1.05rem;margin-bottom:8px}
+.phone-card .row{display:flex;gap:8px;flex-wrap:wrap}
+.phone-card .btn{padding:8px 14px;font-size:.9rem}
+iframe{width:100%;height:340px;border:0;border-radius:var(--radius);box-shadow:0 14px 34px rgba(18,63,43,.12)}
+.map-link{display:inline-block;margin-top:10px;font-weight:700}
+
+/* forms */
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.wide{grid-column:1/-1}
+label.l{font-weight:700;font-size:.92rem;color:var(--green-deep)}
+input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid #c5d4c9;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(30,107,71,.14)}
+.book-shell{background:#fff;border-radius:22px;padding:34px;box-shadow:0 18px 44px rgba(18,63,43,.1);border:1px solid var(--line)}
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.session{display:flex;flex-direction:column;gap:2px;border:2px solid #c5d4c9;border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff}
+.session input{width:auto;margin-right:8px}
+.session.disabled{opacity:.5;cursor:not-allowed;background:#f4f6f4}
+.session .state{font-size:.85rem;font-weight:700}
+.session:has(input:checked){border-color:var(--green);background:var(--green-mist)}
+.note{font-size:.92rem;min-height:1.2em;margin-top:6px}
+.note.warn{color:var(--red);font-weight:700}
+.msg{display:none;padding:14px 16px;border-radius:12px;margin-top:16px}
+.msg.ok{display:block;background:var(--green-mist);color:var(--green-deep);border:1px solid #b9d7c3}
+.msg.err{display:block;background:#fbe9ea;color:#7e1a20;border:1px solid #efbcc0}
+.confirm{display:none;margin-top:22px;background:var(--green-mist);border-radius:18px;padding:26px;border:1px solid #b9d7c3}
+.confirm.show{display:block}
+.confirm .code{font-family:var(--serif);font-size:1.6rem;color:var(--green-deep);font-weight:700}
+.check{margin-top:30px;padding-top:24px;border-top:1px dashed var(--line)}
+.check form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.check .field{flex:1 1 200px}
+
+/* developer */
+.dev{background:var(--brown);color:#fff}
+.dev h2,.dev h3{color:#fff}
+.dev .kicker{color:#ffd7d2}
+.dev-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:30px;max-width:720px}
+.dev-card .qual{background:rgba(255,255,255,.14);color:#fff}
+.dev a{color:#fff}
+
+footer{background:var(--green-deep);color:rgba(255,255,255,.88);padding:34px 0;font-size:.95rem}
+footer b{color:#fff;font-family:var(--serif);font-size:1.05rem}
+footer a{color:#fff}
+
+.wa-float{position:fixed;right:18px;bottom:18px;background:#1f8f4e;color:#fff;border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:700;box-shadow:0 12px 26px rgba(0,0,0,.25);z-index:60}
+
+/* mobile */
+@media (max-width:980px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--green-deep);padding:6px 4%;box-shadow:0 14px 24px rgba(0,0,0,.25)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:1}
+  .menu-toggle{display:block}
+  .nav .btn{display:none}
+  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+  .service-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .doctors,.service-grid{grid-template-columns:1fr}
+  .doc{flex-direction:column}
+  form .grid,.sessions,.phones{grid-template-columns:1fr}
+  .book-shell{padding:22px}
+  .hero{padding:72px 0 84px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Shafiq Medical Center home">
+      <img src="assets/logo.svg" alt="">
+      <span><b>Shafiq Medical Center</b><small>&amp; Dental Clinic · Dewana Baba, Buner</small></span>
+    </a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About Clinic</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#developer">About Developer</a></li>
+    </ul>
+    <a class="btn" href="#book">Book Appointment</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Dental care in Dewana Baba, Buner</span>
+      <h1>Healthy smiles, explained clearly and treated with care.</h1>
+      <p class="lead">Checkups, cleaning, fillings, root canal, implants, braces, whitening and emergency dental care. Book your visit online in a few steps.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#book">Book Appointment</a>
+        <a class="btn btn-line" href="tel:03419388150">Call 0341-9388150</a>
+      </div>
+    </div>
+    <aside class="hours" aria-label="Opening hours">
+      <img src="assets/logo.svg" alt="">
+      <h3>Opening hours</h3>
+      <table class="hours-table">
+        <tr><td>Sunday to Thursday</td><td>9:00 AM - 6:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM - 6:00 PM</td></tr>
+        <tr><td>Friday</td><td class="closed">Closed</td></tr>
+      </table>
+    </aside>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">About the clinic</span>
+      <h2>Shafiq Medical Center &amp; Dental Clinic</h2>
+      <p class="lead">We are located in Dewana Baba, near Allama Iqbal Model School in City Buner. We treat the whole family, from children to adults, and explain every treatment before we start.</p>
+    </div>
+    <div class="points">
+      <div class="point">
+        <h3>Explained before treatment</h3>
+        <p>You know what the treatment involves, what it costs and what to expect before we begin.</p>
+      </div>
+      <div class="point">
+        <h3>Book online in minutes</h3>
+        <p>Choose a service, a day and a time slot. Your booking ID is shown right away.</p>
+      </div>
+      <div class="point">
+        <h3>Clear billing and receipts</h3>
+        <p>Every visit has a bill and a receipt, so your payment record is always clear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doctors" class="team">
+  <div class="wrap">
+    <span class="kicker">Our team</span>
+    <h2>Doctor and dental technician</h2>
+    <div class="doctors">
+      <article class="doc">
+        <div class="avatar" aria-hidden="true">ES</div>
+        <div>
+          <h3>Dr. Eshant Singh</h3>
+          <p class="role">Dentist</p>
+          <div class="quals">
+            <span class="qual">BDS</span><span class="qual">RDS</span><span class="qual">KMU</span>
+          </div>
+          <p class="muted">Graduate of Abbottabad International Medical College (campus).</p>
+          <p class="social"><a href="https://instagram.com/dent.osmile" target="_blank" rel="noopener">Instagram: @dent.osmile</a></p>
+        </div>
+      </article>
+      <article class="doc alt">
+        <div class="avatar" aria-hidden="true">N</div>
+        <div>
+          <h3>Najeebullah</h3>
+          <p class="role">Dental Technician</p>
+          <div class="quals">
+            <span class="qual">Dental Technology</span>
+          </div>
+          <p class="muted">Works with Dr. Eshant Singh on clinic procedures and dental technical work.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <span class="kicker">What we offer</span>
+    <h2>Dental services</h2>
+    <p class="lead">Select a service when you book. Please call us if you have a question about a treatment.</p>
+    <div class="service-grid" id="servicesGrid">
+      <p class="muted">Loading services...</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-band">
+  <div class="wrap">
+    <span class="kicker">Procedure gallery</span>
+    <h2>Dental procedures</h2>
+    <p class="lead">A look at the kinds of treatment we provide.</p>
+    <div class="gallery" id="galleryGrid"></div>
+    <p class="gallery-note">Photos can be added to public/assets/gallery with the same file names shown in the README.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="info">
+      <span class="kicker">Contact</span>
+      <h2>Visit or call us</h2>
+      <p><b>Address:</b> Dewana Baba, Near Allama Iqbal Model School, City Buner</p>
+      <p><b>Timing:</b> Sunday to Thursday and Saturday, 9:00 AM - 6:00 PM. Closed on Friday.</p>
+      <div class="phones">
+        <div class="phone-card">
+          <b>0341-9388150</b>
+          <div class="row">
+            <a class="btn btn-green" href="tel:03419388150">Call</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923419388150">WhatsApp</a>
+          </div>
+        </div>
+        <div class="phone-card">
+          <b>0344-9795450</b>
+          <div class="row">
+            <a class="btn btn-green" href="tel:03449795450">Call</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923449795450">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <h3>Send us a message</h3>
+      <form id="contactForm">
+        <div class="grid">
+          <div class="field"><label class="l" for="cName">Your name</label><input id="cName" name="name" required maxlength="80"></div>
+          <div class="field"><label class="l" for="cPhone">Phone (optional)</label><input id="cPhone" name="phone" maxlength="20" placeholder="03XX-XXXXXXX"></div>
+          <div class="field wide"><label class="l" for="cMsg">Message</label><textarea id="cMsg" name="message" rows="3" required maxlength="1000"></textarea></div>
+        </div>
+        <button class="btn btn-green" type="submit" style="margin-top:14px">Send message</button>
+        <div class="msg" id="contactMsg"></div>
+      </form>
+    </div>
+    <div>
+      <iframe src="https://www.google.com/maps?q=Dewana+Baba,+Buner,+Khyber+Pakhtunkhwa,+Pakistan&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Clinic location on Google Maps"></iframe>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dewana+Baba+Buner">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="team">
+  <div class="wrap">
+    <span class="kicker">Online booking</span>
+    <h2>Book an appointment</h2>
+    <p class="lead">The doctor or technician is assigned automatically based on availability. Choose your service, day and time slot.</p>
+    <div class="book-shell">
+      <form id="bookForm">
+        <div class="grid">
+          <div class="field"><label class="l" for="bName">Patient name</label><input id="bName" name="name" required maxlength="80"></div>
+          <div class="field"><label class="l" for="bAge">Age</label><input id="bAge" name="age" type="number" min="0" max="120" required></div>
+          <div class="field"><label class="l" for="bGender">Gender</label>
+            <select id="bGender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label class="l" for="bArea">Area (where you are from)</label><input id="bArea" name="area" required maxlength="80"></div>
+          <div class="field"><label class="l" for="bWa">WhatsApp number</label><input id="bWa" name="whatsapp" placeholder="03XX-XXXXXXX" required></div>
+          <div class="field"><label class="l" for="serviceSelect">Service</label><select id="serviceSelect" name="service_id" required><option value="">Loading...</option></select></div>
+          <div class="field"><label class="l" for="dateInput">Day</label><input id="dateInput" name="date" type="date" required>
+            <small class="note" id="dateNote"></small></div>
+          <div class="field"><span class="l">Time slot</span>
+            <div class="sessions">
+              <label class="session" id="lbl-morning"><span><input type="radio" name="session" value="morning" required>Morning</span><small class="muted">9 AM - 1 PM</small><span class="state" id="st-morning"></span></label>
+              <label class="session" id="lbl-evening"><span><input type="radio" name="session" value="evening">Evening</span><small class="muted">1 PM - 6 PM</small><span class="state" id="st-evening"></span></label>
+            </div>
+          </div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:22px">Confirm booking</button>
+        <div class="msg" id="bookMsg"></div>
+      </form>
+
+      <div class="confirm" id="confirmBox" role="status" aria-live="polite"></div>
+
+      <div class="check">
+        <h3>Check your booking</h3>
+        <form id="checkForm">
+          <div class="field"><label class="l" for="ckCode">Booking ID</label><input id="ckCode" name="code" placeholder="SMC-YYMMDD-XXXX" required></div>
+          <div class="field"><label class="l" for="ckWa">WhatsApp number</label><input id="ckWa" name="whatsapp" placeholder="03XX-XXXXXXX" required></div>
+          <button class="btn btn-green" type="submit">Check status</button>
+        </form>
+        <div id="checkResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="developer" class="dev">
+  <div class="wrap">
+    <span class="kicker">About the developer</span>
+    <h2>Gurpreet Singh</h2>
+    <div class="dev-card">
+      <p>Developer of this website and the clinic software.</p>
+      <div class="quals">
+        <span class="qual">Web Developer</span>
+        <span class="qual">Graphic Designer</span>
+        <span class="qual">UI Designer</span>
+        <span class="qual">Video Editor</span>
+        <span class="qual">Cyber Security (beginner)</span>
+      </div>
+      <p>Email: <a href="mailto:technicalgsk001@gmail.com">technicalgsk001@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Shafiq Medical Center &amp; Dental Clinic</b><br>
+    Dewana Baba, Near Allama Iqbal Model School, City Buner<br>
+    0341-9388150 · 0344-9795450 · Instagram @dent.osmile<br>
+    <small>© 2026 Shafiq Medical Center &amp; Dental Clinic. All rights reserved.</small>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923419388150" target="_blank" rel="noopener">WhatsApp us</a>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WA = '923419388150';
+const TOOTH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 18C42 12 26 12 22 28 18 44 24 66 30 80 34 90 44 92 50 84 53 80 57 80 60 84 66 92 76 90 80 80 86 66 92 44 88 28 84 12 58 12 50 18Z"/></svg>';
+const GALLERY = [
+  ['Routine checkup','checkup','#1e6b47'], ['Teeth cleaning','cleaning','#2b7d59'],
+  ['Tooth filling','filling','#6b4423'], ['Root canal treatment','rct','#b3262e'],
+  ['Dental implant','implant','#1e6b47'], ['Braces','braces','#6b4423'],
+  ['Teeth whitening','whitening','#2b7d59'], ['Veneers and bonding','veneers','#b3262e'],
+  ['Tooth extraction','extraction','#6b4423'], ['Digital X-ray','xray','#1e6b47'],
+  ['Dentures','dentures','#6b4423'], ["Children's dentistry",'kids','#2b7d59']
+];
+
+function toggleMenu(force){
+  const menu = $('#menu');
+  const open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+}
+$('#menuBtn').addEventListener('click', () => toggleMenu());
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+async function api(path, method = 'GET', body){
+  const res = await fetch('/api/' + path, {
+    method,
+    headers: {'Content-Type': 'application/json'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  return data;
+}
+function showMsg(id, text, ok){
+  const el = $(id);
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.textContent = text;
+}
+
+async function loadServices(){
+  try {
+    const services = (await api('services')).filter(s => s.active);
+    const groups = {};
+    services.forEach(s => { (groups[s.category] = groups[s.category] || []).push(s.name); });
+    $('#servicesGrid').innerHTML = Object.entries(groups).map(([cat, names]) =>
+      `<article class="svc"><h3>${esc(cat)}</h3><ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></article>`
+    ).join('');
+    $('#serviceSelect').innerHTML = '<option value="">Select a service</option>' +
+      services.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  } catch (e) {
+    $('#servicesGrid').innerHTML = '<p class="muted">Services could not be loaded. Please refresh the page.</p>';
+    $('#serviceSelect').innerHTML = '<option value="">Services unavailable</option>';
+  }
+}
+
+function buildGallery(){
+  $('#galleryGrid').innerHTML = GALLERY.map(([label, slug, color]) =>
+    `<figure class="tile" style="margin:0;background:linear-gradient(150deg, ${color}, #123f2b)">
+       <div class="art">${TOOTH}</div>
+       <img src="assets/gallery/${slug}.jpg" alt="${esc(label)}" onerror="this.remove()">
+       <span>${esc(label)}</span>
+     </figure>`).join('');
+}
+
+/* ---------- booking ---------- */
+const dateInput = $('#dateInput');
+const minDay = new Date();
+dateInput.min = minDay.toLocaleDateString('en-CA');
+const maxDay = new Date();
+maxDay.setDate(maxDay.getDate() + 60);
+dateInput.max = maxDay.toLocaleDateString('en-CA');
+
+function setSession(key, state){
+  const input = document.querySelector(`input[name="session"][value="${key}"]`);
+  const label = { open: 'Available', full: 'Fully booked', closed: 'Not available' }[state] || '';
+  $('#st-' + key).textContent = label;
+  $('#st-' + key).style.color = state === 'open' ? '#1e6b47' : '#b3262e';
+  input.disabled = state !== 'open';
+  if (input.disabled) input.checked = false;
+  $('#lbl-' + key).classList.toggle('disabled', state !== 'open');
+}
+
+async function refreshAvailability(){
+  const date = dateInput.value;
+  const note = $('#dateNote');
+  note.textContent = '';
+  note.className = 'note';
+  if (!date){
+    ['morning', 'evening'].forEach(k => { setSession(k, 'closed'); $('#st-' + k).textContent = 'Pick a day first'; });
+    return;
+  }
+  if (new Date(date + 'T00:00:00').getDay() === 5){
+    note.textContent = 'The clinic is closed on Fridays. Please choose another day.';
+    note.className = 'note warn';
+    ['morning', 'evening'].forEach(k => setSession(k, 'closed'));
+    return;
+  }
+  try {
+    const a = await api('availability?date=' + date);
+    ['morning', 'evening'].forEach(k => setSession(k, a[k]));
+  } catch (e) {
+    note.textContent = e.message;
+    note.className = 'note warn';
+  }
+}
+dateInput.addEventListener('change', refreshAvailability);
+
+function showConfirmation(b){
+  const text = `Assalam o Alaikum. I have booked an appointment.\nBooking ID: ${b.code}\nName: ${b.patient_name}\nService: ${b.service_name}\nDay: ${b.date} (${b.session_label})`;
+  const box = $('#confirmBox');
+  box.innerHTML = `
+    <h3>Appointment confirmed</h3>
+    <p>Your booking ID is <span class="code">${esc(b.code)}</span></p>
+    <p><b>${esc(b.patient_name)}</b> · ${esc(b.service_name)}<br>${esc(b.date)} · ${esc(b.session_label)}</p>
+    <p class="muted">Please arrive a few minutes early and show this booking ID at reception.</p>
+    <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}">Send booking details on WhatsApp</a>`;
+  box.classList.add('show');
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+$('#bookForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  btn.textContent = 'Booking...';
+  $('#bookMsg').className = 'msg';
+  try {
+    const booking = await api('book', 'POST', Object.fromEntries(new FormData(form)));
+    form.reset();
+    refreshAvailability();
+    showConfirmation(booking);
+  } catch (err) {
+    showMsg('#bookMsg', err.message, false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Confirm booking';
+  }
+});
+
+$('#checkForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  try {
+    const b = await api(`booking?code=${encodeURIComponent(d.code)}&whatsapp=${encodeURIComponent(d.whatsapp)}`);
+    $('#checkResult').innerHTML = `<div class="msg ok">Booking ${esc(b.code)}: ${esc(b.service_name)} on ${esc(b.date)} (${esc(b.session_label)}). Status: <b>${esc(b.status)}</b>.</div>`;
+  } catch (err) {
+    $('#checkResult').innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+  }
+});
+
+$('#contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('contact', 'POST', Object.fromEntries(new FormData(e.target)));
+    e.target.reset();
+    showMsg('#contactMsg', 'Thank you. Your message has been sent to the clinic.', true);
+  } catch (err) {
+    showMsg('#contactMsg', err.message, false);
+  }
+});
+
+buildGallery();
+loadServices();
+</script>
+</body>
+</html>

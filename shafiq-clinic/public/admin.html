@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clinic Admin | Shafiq Medical Center</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<style>
+:root{--green:#1e6b47;--green-deep:#123f2b;--green-soft:#e9f2ec;--brown:#6b4423;--red:#b3262e;--ink:#1c2a22;--muted:#66736b;--line:#dce5df;--bg:#f5f7f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+h2{margin:0 0 14px;color:var(--green-deep);font-size:1.45rem}
+h3{margin:0 0 10px;color:var(--green-deep);font-size:1.05rem}
+.muted{color:var(--muted)}
+.err{color:var(--red);font-size:.9rem;min-height:1.2em}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,var(--green-deep) 0%,var(--green) 40%,var(--brown) 80%,var(--red) 100%)}
+.login-box{background:#fff;border-radius:16px;padding:28px;width:min(390px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login-box p{margin:0 0 16px}
+
+/* shell */
+.top{background:var(--green-deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;position:sticky;top:0;z-index:30}
+.top b{font-size:1.02rem}
+.top small{opacity:.8;margin-left:4px}
+.who{font-size:.88rem;opacity:.92;text-align:right}
+.tabs{display:flex;gap:6px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;position:sticky;top:55px;z-index:29}
+.tabs button{flex:0 0 auto;border:0;background:var(--green-soft);color:var(--green-deep);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.92rem}
+.tabs button.active{background:var(--green);color:#fff}
+main{padding:18px;max-width:1240px;margin:0 auto}
+
+/* ui pieces */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px}
+.stat:nth-child(3n+2){border-left-color:var(--red)}
+.stat:nth-child(3n){border-left-color:var(--brown)}
+.stat span{display:block;color:var(--muted);font-size:.84rem}
+.stat b{font-size:1.4rem;color:var(--green-deep)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar h2{margin:0;flex:1}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid #c3d0c8;border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(30,107,71,.35);border-color:var(--green)}
+.btn{background:var(--green);color:#fff;border:0;padding:9px 15px;border-radius:9px;cursor:pointer;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07)}
+.btn.red{background:var(--red)}
+.btn.brown{background:var(--brown)}
+.btn.light{background:var(--green-soft);color:var(--green-deep)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.9rem}
+th{background:var(--green-soft);color:var(--green-deep);white-space:nowrap;font-weight:700}
+tr:last-child td{border-bottom:0}
+.actions{white-space:nowrap}
+.actions button,.actions a{margin:2px 4px 2px 0}
+.actions button{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:7px;border:1px solid #c3d0c8;background:#fff;cursor:pointer;color:var(--ink)}
+.actions button.danger{color:var(--red);border-color:#f0c4c6}
+.actions a{font-size:.8rem;color:#1f8f4e;font-weight:700;text-decoration:none}
+.badge{padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700;background:#eceff0;text-transform:capitalize}
+.badge.booked{background:#e2f1e7;color:var(--green-deep)}
+.badge.completed{background:#e6ebf7;color:#2b3f7a}
+.badge.cancelled{background:#fbe4e5;color:var(--red)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.form-grid label{display:flex;flex-direction:column;gap:5px;font-size:.86rem;font-weight:700;color:var(--green-deep)}
+.wide{grid-column:1/-1}
+.row-end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.report-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.modal{position:fixed;inset:0;background:rgba(10,20,15,.5);display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;z-index:50}
+.modal-box{background:#fff;border-radius:16px;padding:22px;width:min(660px,100%);position:relative;margin-top:24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-box .close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--green-deep);color:#fff;padding:11px 20px;border-radius:999px;z-index:70;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@media (max-width:640px){
+  main{padding:12px}
+  .top{padding:10px 12px}
+  .who{font-size:.8rem}
+  .toolbar h2{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="loginScreen">
+  <form class="login-box" id="loginForm">
+    <h2>Clinic admin login</h2>
+    <p class="muted">Shafiq Medical Center &amp; Dental Clinic</p>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="loginErr"></div>
+      <button class="btn" type="submit" style="padding:12px">Login</button>
+    </div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div><b>Shafiq Medical Center</b><small>Admin</small></div>
+    <div class="who" id="whoami"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SESSIONS = {morning: 'Morning (9 AM - 1 PM)', evening: 'Evening (1 PM - 6 PM)'};
+const METHODS = {cash: 'Cash', easypaisa: 'EasyPaisa', jazzcash: 'JazzCash', bank: 'Bank transfer', pending: 'Pending'};
+const S = {token: localStorage.getItem('clinicToken'), user: null, services: [], appts: {}, bills: {}, tab: 'dashboard'};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK');
+const todayStr = () => new Date().toLocaleDateString('en-CA');
+const monthStart = () => todayStr().slice(0, 8) + '01';
+const padId = id => 'R-' + String(id).padStart(5, '0');
+const waLink = (number, text) => {
+  let n = String(number || '').replace(/\D/g, '');
+  if (n.startsWith('0')) n = n.slice(1);
+  return `https://wa.me/92${n}?text=${encodeURIComponent(text)}`;
+};
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const refresh = () => show(S.tab);
+const sessionOptions = sel => Object.entries(SESSIONS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
+const methodOptions = sel => Object.entries(METHODS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v}</option>`).join('');
+const serviceOptions = (sel, byName = false) => S.services.filter(s => s.active).map(s => {
+  const val = byName ? s.name : String(s.id);
+  return `<option value="${esc(val)}" ${val === String(sel) ? 'selected' : ''}>${esc(s.name)}</option>`;
+}).join('');
+const reminderText = a => `Assalam o Alaikum ${a.patient_name}. This is a reminder of your appointment at Shafiq Medical Center & Dental Clinic, Dewana Baba, Buner.\nBooking ID: ${a.code}\nDate: ${a.date} (${a.session_label})\nService: ${a.service_name}\nFor any change, call 0341-9388150 or 0344-9795450.`;
+
+/* ---------- api + session ---------- */
+async function api(path, method = 'GET', body){
+  const res = await fetch('/api/' + path, {
+    method,
+    headers: {'Content-Type': 'application/json', ...(S.token ? {Authorization: 'Bearer ' + S.token} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && S.token && path !== 'login') { logout(); throw new Error('Session expired. Please login again.'); }
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(t._h);
+  t._h = setTimeout(() => { t.hidden = true; }, 2400);
+}
+function openModal(html){ $('#modalBody').innerHTML = html; $('#modal').hidden = false; }
+function closeModal(){ $('#modal').hidden = true; $('#modalBody').innerHTML = ''; }
+
+function logout(){
+  const token = S.token;
+  S.token = null;
+  localStorage.removeItem('clinicToken');
+  if (token) fetch('/api/logout', {method: 'POST', headers: {Authorization: 'Bearer ' + token}}).catch(() => {});
+  $('#app').hidden = true;
+  $('#loginScreen').hidden = false;
+  closeModal();
+}
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#loginErr').textContent = '';
+  try {
+    const r = await api('login', 'POST', Object.fromEntries(new FormData(e.target)));
+    S.token = r.token;
+    localStorage.setItem('clinicToken', r.token);
+    await start();
+  } catch (err) {
+    $('#loginErr').textContent = err.message;
+  }
+});
+
+async function start(){
+  try {
+    S.user = await api('me');
+    S.services = await api('services');
+  } catch (e) {
+    logout();
+    return;
+  }
+  $('#loginScreen').hidden = true;
+  $('#app').hidden = false;
+  $('#whoami').textContent = `${S.user.full_name} (${S.user.role})`;
+  const tabs = [['dashboard', 'Dashboard'], ['appointments', 'Appointments'], ['patients', 'Patients'], ['billing', 'Billing'], ['messages', 'Messages']];
+  if (S.user.role === 'owner') tabs.push(['services', 'Services & rates'], ['reports', 'Reports']);
+  tabs.push(['settings', 'Settings']);
+  $('#tabs').innerHTML = tabs.map(([k, l]) => `<button data-tab="${k}">${l}</button>`).join('');
+  $('#tabs').onclick = e => { if (e.target.dataset.tab) show(e.target.dataset.tab); };
+  show('dashboard');
+}
+
+const VIEWS = {
+  dashboard: viewDashboard, appointments: viewAppointments, patients: viewPatients, billing: viewBilling,
+  services: viewServices, reports: viewReports, messages: viewMessages, settings: viewSettings
+};
+function show(tab){
+  S.tab = tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  Promise.resolve().then(() => VIEWS[tab]()).catch(err => {
+    $('#view').innerHTML = `<div class="card err">${esc(err.message)}</div>`;
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- shared table helpers ---------- */
+function cacheAppts(rows){ rows.forEach(r => { S.appts[r.id] = r; }); }
+
+function apptTable(rows){
+  cacheAppts(rows);
+  if (!rows.length) return '<div class="card muted">No appointments for this filter.</div>';
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>Booking ID</th><th>Date</th><th>Session</th><th>Patient</th><th>Age / gender</th><th>Area</th><th>WhatsApp</th><th>Service</th><th>Staff</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>${rows.map(a => `<tr>
+      <td>${esc(a.code)}<br><span class="muted">${esc(a.source)}</span></td>
+      <td>${esc(a.date)}</td>
+      <td>${esc(a.session_label)}</td>
+      <td><b>${esc(a.patient_name)}</b></td>
+      <td>${esc(a.age)} / ${esc(a.gender)}</td>
+      <td>${esc(a.area)}</td>
+      <td>${esc(a.whatsapp)}</td>
+      <td>${esc(a.service_name)}</td>
+      <td>${esc(a.staff_name || '-')}</td>
+      <td><span class="badge ${esc(a.status)}">${esc(a.status)}</span></td>
+      <td class="actions">
+        ${a.status === 'booked' ? `<button onclick="markDone(${a.id})">Done and bill</button>
+        <button onclick="rescheduleAppt(${a.id})">Reschedule</button>
+        <button class="danger" onclick="cancelAppt(${a.id})">Cancel</button>` : ''}
+        <a target="_blank" rel="noopener" href="${waLink(a.whatsapp, reminderText(a))}">WhatsApp reminder</a>
+      </td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+function billTable(bills){
+  if (!bills.length) return '<div class="card muted">No bills in this range.</div>';
+  cacheBills(bills);
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>Receipt</th><th>Date</th><th>Patient</th><th>Service</th><th>Staff</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Method</th><th>Actions</th></tr></thead>
+    <tbody>${bills.map(b => `<tr>
+      <td>${padId(b.id)}</td>
+      <td>${esc(b.visit_date)}</td>
+      <td><b>${esc(b.patient_name)}</b></td>
+      <td>${esc(b.service_name)}</td>
+      <td>${esc(b.staff_name || '-')}</td>
+      <td>${money(b.amount)}</td>
+      <td>${money(b.paid)}</td>
+      <td>${money(b.amount - b.paid)}</td>
+      <td>${esc(METHODS[b.method] || b.method)}</td>
+      <td class="actions"><button onclick="printReceipt(${b.id})">Receipt</button> <button onclick="editPayment(${b.id})">Payment</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+function cacheBills(rows){ rows.forEach(b => { S.bills[b.id] = b; }); }
+
+function simpleTable(rows, heads){
+  if (!rows.length) return '<p class="muted">No data for this month.</p>';
+  return `<div class="table-wrap"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- dashboard ---------- */
+async function viewDashboard(){
+  const [d, appts] = await Promise.all([api('dashboard'), api('appointments?date=' + todayStr())]);
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Dashboard · ${todayStr()}</h2><button class="btn" onclick="newAppointment()">+ New appointment</button></div>
+    <div class="stats">
+      <div class="stat"><span>Booked for today</span><b>${d.today_appointments}</b></div>
+      <div class="stat"><span>Online bookings today</span><b>${d.today_online}</b></div>
+      <div class="stat"><span>Total patients</span><b>${d.total_patients}</b></div>
+      <div class="stat"><span>Collected this month</span><b>${money(d.month_collected)}</b></div>
+      <div class="stat"><span>Pending balance</span><b>${money(d.pending_balance)}</b></div>
+      <div class="stat"><span>Unread messages</span><b>${d.unread_messages}</b></div>
+    </div>
+    <h3>Today's appointments</h3>
+    ${apptTable(appts)}`;
+}
+
+/* ---------- appointments ---------- */
+function viewAppointments(){
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Appointments</h2>
+      <input type="date" id="apDate" value="${todayStr()}" aria-label="Date">
+      <select id="apStatus" aria-label="Status">
+        <option value="">All statuses</option><option value="booked">Booked</option>
+        <option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+      </select>
+      <button class="btn" onclick="newAppointment()">+ New appointment</button>
+    </div>
+    <div id="apList"></div>`;
+  $('#apDate').onchange = loadAppointments;
+  $('#apStatus').onchange = loadAppointments;
+  return loadAppointments();
+}
+async function loadAppointments(){
+  const q = `date=${$('#apDate').value}` + ($('#apStatus').value ? `&status=${$('#apStatus').value}` : '');
+  $('#apList').innerHTML = apptTable(await api('appointments?' + q));
+}
+
+function newAppointment(){
+  openModal(`<h2>New appointment</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'POST','appointments')">
+      <label>Patient name<input name="name" required></label>
+      <label>Age<input name="age" type="number" min="0" max="120" required></label>
+      <label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+      <label>Area<input name="area" required></label>
+      <label>WhatsApp<input name="whatsapp" placeholder="03XX-XXXXXXX" required></label>
+      <label>Service<select name="service_id" required><option value="">Select</option>${serviceOptions()}</select></label>
+      <label>Date<input name="date" type="date" min="${todayStr()}" value="${todayStr()}" required></label>
+      <label>Session<select name="session" required>${sessionOptions()}</select></label>
+      <label class="wide">Notes<input name="notes"></label>
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save appointment</button></div>
+    </form>`);
+}
+
+function rescheduleAppt(id){
+  const a = S.appts[id];
+  openModal(`<h2>Reschedule ${esc(a.code)}</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'PATCH','appointments/${id}')">
+      <label>New date<input type="date" name="date" value="${esc(a.date)}" min="${todayStr()}" required></label>
+      <label>Session<select name="session">${sessionOptions(a.session)}</select></label>
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save</button></div>
+    </form>`);
+}
+
+async function setAppt(id, body){
+  try { await api(`appointments/${id}`, 'PATCH', body); refresh(); }
+  catch (e) { alert(e.message); }
+}
+function cancelAppt(id){ if (confirm('Cancel this appointment?')) setAppt(id, {status: 'cancelled'}); }
+
+async function markDone(id){
+  try {
+    const a = await api(`appointments/${id}`, 'PATCH', {status: 'completed'});
+    refresh();
+    billForm({patient_id: a.patient_id, appointment_id: a.id, service_name: a.service_name, visit_date: a.date, staff_name: a.staff_name});
+  } catch (e) { alert(e.message); }
+}
+
+/* ---------- patients ---------- */
+function viewPatients(){
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Patients</h2>
+      <input id="pSearch" placeholder="Search name, WhatsApp or area" style="min-width:250px" aria-label="Search patients">
+      <button class="btn" onclick="newPatient()">+ New patient</button>
+    </div>
+    <div id="pList"></div>`;
+  $('#pSearch').oninput = debounce(loadPatients, 300);
+  return loadPatients();
+}
+async function loadPatients(){
+  const q = ($('#pSearch')?.value || '').trim();
+  const rows = await api('patients' + (q ? '?q=' + encodeURIComponent(q) : ''));
+  $('#pList').innerHTML = rows.length ? `<div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Age / gender</th><th>Area</th><th>WhatsApp</th><th>Registered</th><th></th></tr></thead>
+    <tbody>${rows.map(p => `<tr>
+      <td><b>${esc(p.name)}</b></td><td>${esc(p.age)} / ${esc(p.gender)}</td><td>${esc(p.area)}</td>
+      <td>${esc(p.whatsapp)}</td><td>${esc(String(p.created_at).slice(0, 10))}</td>
+      <td class="actions"><button onclick="patientDetail(${p.id})">Open record</button></td>
+    </tr>`).join('')}</tbody></table></div>` : '<div class="card muted">No patients found.</div>';
+}
+
+function patientFields(p = {}){
+  return `
+    <label>Name<input name="name" required value="${esc(p.name || '')}"></label>
+    <label>Age<input name="age" type="number" min="0" max="120" required value="${esc(p.age ?? '')}"></label>
+    <label>Gender<select name="gender" required>${['', 'Male', 'Female', 'Other'].map(g => `<option value="${g}" ${g === (p.gender || '') ? 'selected' : ''}>${g || 'Select'}</option>`).join('')}</select></label>
+    <label>Area<input name="area" required value="${esc(p.area || '')}"></label>
+    <label>WhatsApp<input name="whatsapp" required placeholder="03XX-XXXXXXX" value="${esc(p.whatsapp || '')}"></label>
+    <label class="wide">Notes (allergy, medical history)<textarea name="notes" rows="2">${esc(p.notes || '')}</textarea></label>`;
+}
+
+function newPatient(){
+  openModal(`<h2>New patient</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'POST','patients')">
+      ${patientFields()}
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save patient</button></div>
+    </form>`);
+}
+
+async function editPatient(id){
+  const p = await api('patients/' + id);
+  openModal(`<h2>Edit patient</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'PUT','patients/${id}')">
+      ${patientFields(p)}
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save changes</button></div>
+    </form>`);
+}
+
+async function patientDetail(id){
+  const p = await api('patients/' + id);
+  cacheBills(p.bills);
+  openModal(`<h2>${esc(p.name)}</h2>
+    <p class="muted">${esc(p.age)} years · ${esc(p.gender)} · ${esc(p.area)} · ${esc(p.whatsapp)}</p>
+    ${p.notes ? `<p><b>Notes:</b> ${esc(p.notes)}</p>` : ''}
+    <div class="row-end" style="justify-content:flex-start;margin:4px 0 14px">
+      <button class="btn" onclick="billForm({patient_id:${p.id}})">+ Add bill</button>
+      <button class="btn brown" onclick="editPatient(${p.id})">Edit</button>
+      <a class="btn light" target="_blank" rel="noopener" href="${waLink(p.whatsapp, 'Assalam o Alaikum ' + p.name)}">WhatsApp</a>
+    </div>
+    <h3>Appointments</h3>
+    ${p.appointments.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Session</th><th>Service</th><th>Status</th></tr></thead><tbody>
+      ${p.appointments.map(a => `<tr><td>${esc(a.date)}</td><td>${esc(a.session_label)}</td><td>${esc(a.service_name)}</td><td>${esc(a.status)}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="muted">No appointments yet.</p>'}
+    <h3 style="margin-top:16px">Visits and bills</h3>
+    ${p.bills.length ? billTable(p.bills) : '<p class="muted">No bills yet.</p>'}`);
+}
+
+/* ---------- billing ---------- */
+function viewBilling(){
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Billing</h2>
+      <label class="muted">From <input type="date" id="bFrom" value="${monthStart()}"></label>
+      <label class="muted">To <input type="date" id="bTo" value="${todayStr()}"></label>
+      <button class="btn" onclick="billForm({})">+ New bill</button>
+    </div>
+    <div id="bList"></div>`;
+  $('#bFrom').onchange = loadBills;
+  $('#bTo').onchange = loadBills;
+  return loadBills();
+}
+async function loadBills(){
+  const bills = await api(`bills?from=${$('#bFrom').value}&to=${$('#bTo').value}`);
+  const t = bills.reduce((acc, b) => ({amount: acc.amount + b.amount, paid: acc.paid + b.paid}), {amount: 0, paid: 0});
+  $('#bList').innerHTML = `
+    <div class="stats">
+      <div class="stat"><span>Billed</span><b>${money(t.amount)}</b></div>
+      <div class="stat"><span>Collected</span><b>${money(t.paid)}</b></div>
+      <div class="stat"><span>Balance</span><b>${money(t.amount - t.paid)}</b></div>
+    </div>${billTable(bills)}`;
+}
+
+async function billForm(pre = {}){
+  const patients = await api('patients');
+  openModal(`<h2>${pre.appointment_id ? 'Bill for this visit' : 'New bill'}</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'POST','bills')">
+      <label class="wide">Patient<select name="patient_id" required>${patients.map(p => `<option value="${p.id}" ${String(p.id) === String(pre.patient_id) ? 'selected' : ''}>${esc(p.name)} · ${esc(p.whatsapp)}</option>`).join('')}</select></label>
+      <label>Service<select name="service_name" required>${serviceOptions(pre.service_name, true)}</select></label>
+      <label>Visit date<input type="date" name="visit_date" required value="${esc(pre.visit_date || todayStr())}"></label>
+      <label>Bill amount (Rs)<input type="number" name="amount" min="0" required value="${pre.amount ?? ''}"></label>
+      <label>Paid now (Rs)<input type="number" name="paid" min="0" value="${pre.paid ?? 0}"></label>
+      <label>Payment method<select name="method">${methodOptions('cash')}</select></label>
+      <label>Treated by<input name="staff_name" value="${esc(pre.staff_name || '')}"></label>
+      <label class="wide">Notes<input name="notes"></label>
+      <input type="hidden" name="appointment_id" value="${esc(pre.appointment_id || '')}">
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save bill</button></div>
+    </form>`);
+}
+
+function editPayment(id){
+  const b = S.bills[id];
+  openModal(`<h2>Payment · ${padId(id)}</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'PATCH','bills/${id}')">
+      <label>Bill amount (Rs)<input type="number" name="amount" min="0" required value="${b.amount}"></label>
+      <label>Total paid so far (Rs)<input type="number" name="paid" min="0" required value="${b.paid}"></label>
+      <label>Method<select name="method">${methodOptions(b.method)}</select></label>
+      <label class="wide">Notes<input name="notes" value="${esc(b.notes || '')}"></label>
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save</button></div>
+    </form>`);
+}
+
+function printReceipt(id){
+  const b = S.bills[id];
+  const w = window.open('', '_blank', 'width=420,height=660');
+  if (!w){ alert('Please allow pop-ups to print the receipt.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${padId(id)}</title>
+  <style>body{font-family:Arial,sans-serif;padding:24px;max-width:380px;margin:auto;color:#1c2a22}
+  h2{color:#123f2b;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}
+  td{padding:7px 0;border-bottom:1px dashed #bbb}.r{text-align:right}</style></head><body>
+  <h2>Shafiq Medical Center</h2><div>&amp; Dental Clinic · Dewana Baba, Buner</div>
+  <div>0341-9388150 · 0344-9795450</div><hr>
+  <p><b>Receipt:</b> ${padId(id)}<br><b>Date:</b> ${esc(b.visit_date)}<br><b>Patient:</b> ${esc(b.patient_name)}<br><b>Treated by:</b> ${esc(b.staff_name || '-')}</p>
+  <table>
+    <tr><td>${esc(b.service_name)}</td><td class="r">${money(b.amount)}</td></tr>
+    <tr><td>Paid (${esc(METHODS[b.method] || b.method)})</td><td class="r">${money(b.paid)}</td></tr>
+    <tr><td><b>Balance</b></td><td class="r"><b>${money(b.amount - b.paid)}</b></td></tr>
+  </table>
+  <p style="text-align:center;margin-top:26px">Thank you for visiting us.</p>
+  <script>window.onload=function(){window.print();}<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---------- services and rates (owner) ---------- */
+async function viewServices(){
+  S.services = await api('services');
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Services and rates</h2><button class="btn" onclick="newService()">+ Add service</button></div>
+    <p class="muted">Rates can stay blank until you decide them. Change a rate and it saves automatically.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Service</th><th>Category</th><th>Rate (Rs)</th><th>Shown on website</th></tr></thead>
+      <tbody>${S.services.map(s => `<tr>
+        <td>${esc(s.name)}</td><td>${esc(s.category)}</td>
+        <td><input type="number" min="0" value="${s.rate ?? ''}" style="width:120px" aria-label="Rate for ${esc(s.name)}" onchange="saveService(${s.id},{rate:this.value})"></td>
+        <td><input type="checkbox" ${s.active ? 'checked' : ''} aria-label="Show ${esc(s.name)}" onchange="saveService(${s.id},{active:this.checked})"></td>
+      </tr>`).join('')}</tbody></table></div>`;
+}
+async function saveService(id, patch){
+  try { await api('services/' + id, 'PATCH', patch); S.services = await api('services'); toast('Saved'); }
+  catch (e) { alert(e.message); }
+}
+function newService(){
+  openModal(`<h2>Add service</h2>
+    <form class="form-grid" onsubmit="submitForm(event,'POST','services')">
+      <label>Service name<input name="name" required></label>
+      <label>Category<input name="category" required placeholder="e.g. Cosmetic Dentistry"></label>
+      <label>Rate (Rs, optional)<input name="rate" type="number" min="0"></label>
+      <div class="err wide"></div>
+      <div class="row-end wide"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn">Save</button></div>
+    </form>`);
+}
+
+/* ---------- reports (owner) ---------- */
+async function viewReports(){
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Reports</h2><input type="month" id="rMonth" value="${todayStr().slice(0, 7)}" aria-label="Month"></div>
+    <div id="rBody"></div>`;
+  $('#rMonth').onchange = loadReport;
+  return loadReport();
+}
+async function loadReport(){
+  const r = await api('reports?month=' + $('#rMonth').value);
+  $('#rBody').innerHTML = `
+    <div class="stats">
+      <div class="stat"><span>Total billed</span><b>${money(r.billed)}</b></div>
+      <div class="stat"><span>Collected</span><b>${money(r.collected)}</b></div>
+      <div class="stat"><span>Balance</span><b>${money(r.billed - r.collected)}</b></div>
+      <div class="stat"><span>Visits billed</span><b>${r.visits}</b></div>
+      <div class="stat"><span>New patients</span><b>${r.new_patients}</b></div>
+    </div>
+    <div class="report-cards">
+      <div class="card"><h3>Payments by method</h3>${simpleTable(r.by_method.map(x => [METHODS[x.method] || x.method, money(x.total)]), ['Method', 'Collected'])}</div>
+      <div class="card"><h3>Most done services</h3>${simpleTable(r.top_services.map(x => [x.service_name, x.count]), ['Service', 'Times'])}</div>
+      <div class="card"><h3>Appointments by status</h3>${simpleTable(r.appt_status.map(x => [x.status, x.count]), ['Status', 'Count'])}</div>
+    </div>`;
+}
+
+/* ---------- messages ---------- */
+async function viewMessages(){
+  const rows = await api('messages');
+  $('#view').innerHTML = `<div class="toolbar"><h2>Messages from the website</h2></div>` +
+    (rows.length ? rows.map(m => `<div class="card" style="${m.is_read ? '' : 'border-left:5px solid #b3262e'}">
+      <b>${esc(m.name)}</b> <span class="muted">${esc(m.phone || '')} · ${esc(String(m.created_at).slice(0, 16).replace('T', ' '))}</span>
+      <p style="margin:8px 0">${esc(m.message)}</p>
+      ${/\d{10,11}/.test(m.phone || '') ? `<a class="btn light" target="_blank" rel="noopener" href="${waLink(m.phone, 'Assalam o Alaikum ' + m.name + ', this is Shafiq Medical Center & Dental Clinic.')}">Reply on WhatsApp</a> ` : ''}
+      ${m.is_read ? '' : `<button class="btn" onclick="markRead(${m.id})">Mark as read</button>`}
+    </div>`).join('') : '<div class="card muted">No messages yet.</div>');
+}
+async function markRead(id){
+  await api('messages/' + id, 'PATCH', {is_read: true});
+  viewMessages();
+}
+
+/* ---------- settings ---------- */
+function viewSettings(){
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Settings</h2></div>
+    <div class="card">
+      <h3>Change your password</h3>
+      <form class="form-grid" onsubmit="submitForm(event,'POST','change-password')">
+        <label>Current password<input type="password" name="current" required></label>
+        <label>New password (at least 8 characters)<input type="password" name="new" minlength="8" required></label>
+        <div class="err wide"></div>
+        <div class="row-end wide" style="justify-content:flex-start"><button class="btn">Update password</button></div>
+      </form>
+    </div>
+    ${S.user.role === 'owner' ? `<div class="card">
+      <h3>Backup</h3>
+      <p class="muted">Download a full copy of all clinic data (patients, appointments, bills, messages). Keep this file safe.</p>
+      <button class="btn brown" onclick="downloadBackup()">Download backup</button>
+    </div>` : ''}
+    <div class="card"><h3>Session</h3><button class="btn red" onclick="logout()">Logout</button></div>`;
+}
+async function downloadBackup(){
+  try {
+    const res = await fetch('/api/backup', {headers: {Authorization: 'Bearer ' + S.token}});
+    if (!res.ok) throw new Error('Backup failed. Please login again.');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `clinic-backup-${todayStr()}.db`;
+    a.click();
+  } catch (e) { alert(e.message); }
+}
+
+/* ---------- generic form submit ---------- */
+async function submitForm(e, method, path){
+  e.preventDefault();
+  const errBox = e.target.querySelector('.err');
+  if (errBox) errBox.textContent = '';
+  try {
+    await api(path, method, Object.fromEntries(new FormData(e.target)));
+    closeModal();
+    toast('Saved');
+    refresh();
+  } catch (err) {
+    if (errBox) errBox.textContent = err.message;
+    else alert(err.message);
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+if (S.token) start();
+</script>
+</body>
+</html>
