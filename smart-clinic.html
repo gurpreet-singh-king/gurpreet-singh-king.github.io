@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Clinic — Doctors, Appointments & WhatsApp Booking</title>
+<meta name="description" content="Smart Clinic: trusted doctors, easy WhatsApp appointment booking 03435820933, general, dental, child & women health care.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#10233b;background:#f4f8f9}
+:root{--navy:#072a44;--teal:#0a7c7c;--teal2:#12a5a0;--gold:#c9a227;--mut:#5b6b7d;--line:#dfe9ec;--wa:#22c55e}
+a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{max-width:1140px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:23px;font-weight:900;color:var(--navy)}.logo span{color:var(--teal)}.logo i{color:var(--gold);font-style:normal}
+.links{display:flex;gap:20px;font-weight:700;font-size:14px}@media(max-width:760px){.links{display:none}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.wa{background:var(--wa);color:#fff}.teal{background:var(--teal);color:#fff}.gold{background:var(--gold);color:#171106}.ghost{background:transparent;color:#fff;border:1px solid #ffffff88}
+.hero{background:linear-gradient(120deg,#05263d,#0a4d5c 60%,#0a7c7c);color:#fff;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.38),transparent 65%);right:-150px;top:-200px}
+.wrap{max-width:1140px;margin:auto;padding:0 18px;position:relative;z-index:2}
+.herogrid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:64px 0 70px}@media(max-width:820px){.herogrid{grid-template-columns:1fr;padding:44px 0}}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:900;color:#f2d67c}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.03;margin:12px 0}h2{font-size:clamp(28px,4vw,40px);color:var(--navy);margin:0 0 8px}
+.lead{color:#d9ecec;line-height:1.75;font-size:17px}.sub{color:var(--mut);line-height:1.7}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 44px rgba(7,42,68,.16)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:#eef7f7;border-radius:14px;padding:14px;text-align:center}.stat b{font-size:22px;color:var(--teal);display:block}
+section{padding:58px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.doc,.svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s}.doc:hover,.svc:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(7,42,68,.13)}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--teal),var(--navy));margin-bottom:14px}
+.tag{display:inline-block;background:#e6f4f4;color:var(--teal);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:820px){.book{grid-template-columns:1fr}}
+label{font-weight:800;font-size:14px;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:11px;background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#eef7f7;color:var(--navy)}
+.tablewrap{overflow:auto;max-height:380px;border:1px solid var(--line);border-radius:14px}
+.note{background:#fff8dd;border:1px solid #ecd67c;border-radius:12px;padding:13px;line-height:1.6;font-size:14px}
+footer{background:var(--navy);color:#cfe0ea;padding:38px 0;line-height:1.8}
+.floatwa{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#fff;font-weight:900;padding:14px 18px;border-radius:99px;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.on{opacity:1;transform:none}
+</style></head><body>
+<nav><div class="navin"><a class="logo" href="#">Smart<span>Clinic</span><i>+</i></a>
+<div class="links"><a href="#doctors">Doctors</a><a href="#services">Services</a><a href="#booking">Book Appointment</a><a href="#admin">Admin Sheet</a></div>
+<a class="btn wa" href="https://wa.me/923435820933?text=Assalamualaikum%2C%20mujhe%20Smart%20Clinic%20mein%20appointment%20chahiye" target="_blank" rel="noopener">WhatsApp Booking</a></div></nav>
+
+<header class="hero"><div class="wrap herogrid"><div>
+<div class="eyebrow">Trusted Care • Easy Booking • Buner</div>
+<h1>Your health,<br>booked in one tap.</h1>
+<p class="lead">Experienced doctors, clear timings aur WhatsApp par fori appointment. Form bharein — booking is device ki admin sheet mein save hogi aur WhatsApp par clinic ko bhej di jayegi.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+<a class="btn wa" href="#booking">📅 Book Appointment</a>
+<a class="btn ghost" href="tel:+923435820933">📞 03435820933</a></div></div>
+<div class="card" style="color:#10233b"><h3 style="margin:0;color:var(--navy)">Clinic Timings</h3>
+<p class="sub">Monday – Saturday<br><b>9:00 AM – 2:00 PM</b> &nbsp;•&nbsp; <b>4:00 PM – 9:00 PM</b><br>Sunday: Emergency / WhatsApp only</p>
+<div class="stats"><div class="stat"><b>4+</b>Doctors</div><div class="stat"><b>7</b>Services</div><div class="stat"><b>1-Tap</b>WhatsApp</div></div>
+<p class="note" style="margin-top:16px">Emergency mein fori call karein: <b>03435820933</b></p></div>
+</div></header>
+
+<section id="doctors"><div class="wrap reveal"><div class="eyebrow" style="color:var(--teal)">Meet The Team</div><h2>Our Doctors</h2>
+<p class="sub">Doctor ke naam / timing clinic ke hisab se asaani se badle ja sakte hain — ye sample profiles hain.</p>
+<div class="grid" id="docGrid"></div></div></section>
+
+<section id="services" style="background:#eaf3f3"><div class="wrap reveal"><div class="eyebrow" style="color:var(--teal)">What We Treat</div><h2>Services</h2>
+<div class="grid">
+<div class="svc"><h3>🩺 General Checkup</h3><p class="sub">Fever, BP, sugar, weakness aur routine health check.</p></div>
+<div class="svc"><h3>🦷 Dental Care</h3><p class="sub">Tooth pain, cleaning, filling aur dental checkup.</p></div>
+<div class="svc"><h3>👶 Child Health</h3><p class="sub">Bachon ka checkup, vaccination guidance, growth.</p></div>
+<div class="svc"><h3>🌸 Women Health</h3><p class="sub">Women checkup aur confidential consultation.</p></div>
+<div class="svc"><h3>🧪 Lab Guidance</h3><p class="sub">Test advice aur report samajhne mein madad.</p></div>
+<div class="svc"><h3>💊 Pharmacy Advice</h3><p class="sub">Medicine usage aur dosage ki sahi guidance.</p></div>
+</div></div></section>
+
+<section id="booking"><div class="wrap book reveal"><div>
+<div class="eyebrow" style="color:var(--teal)">Appointment</div><h2>Book on WhatsApp</h2>
+<p class="sub">Form submit karte hi: <b>1)</b> booking neeche Admin Sheet (is device) mein save, <b>2)</b> WhatsApp khul jayega ready message ke saath — bas Send dabana hai.</p>
+<p class="note">⚠️ Sachai note: Ye single-file static site hai. Admin sheet sirf <b>isi browser/device</b> mein save hoti hai (localStorage) — doosre phone par nahi dikhegi. Sab devices ke liye shared database/backend chahiye hoga.</p>
+<p class="sub">📞 Call / WhatsApp: <a href="https://wa.me/923435820933" target="_blank" rel="noopener"><b>03435820933</b></a></p></div>
+<form class="card" id="bookForm">
+<label>Patient Name *</label><input id="pname" required placeholder="e.g. Ahmed Khan">
+<label>Mobile Number *</label><input id="pmobile" required inputmode="tel" placeholder="03xx-xxxxxxx">
+<label>Doctor</label><select id="pdoctor"></select>
+<label>Preferred Date</label><input id="pdate" type="date">
+<label>Preferred Time</label><select id="ptime"><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>4:00 PM</option><option>6:00 PM</option><option>8:00 PM</option></select>
+<label>Problem / Note</label><textarea id="pnote" rows="3" placeholder="Short mein masla likhein (optional)"></textarea>
+<button class="btn wa" style="width:100%;margin-top:18px" type="submit">Save + Send on WhatsApp →</button>
+<p id="msg" class="sub" style="text-align:center"></p></form></div></section>
+
+<section id="admin" style="background:#eaf3f3"><div class="wrap reveal">
+<div class="eyebrow" style="color:var(--teal)">Clinic Staff Only</div><h2>Admin Sheet (Local)</h2>
+<p class="sub">Is device par saved bookings. Demo PIN: <b>1234</b> — ye sirf halki si rok hai, real security nahi. Live clinic ke liye backend + strong login zaroor lagayein.</p>
+<div class="card">
+<div id="lockBox"><label>Enter Admin PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN likhein">
+<button class="btn teal" style="margin-top:12px" onclick="unlock()">Unlock Sheet</button> <span id="pinMsg" class="sub"></span></div>
+<div id="sheetBox" style="display:none">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+<input id="search" placeholder="🔎 Name / mobile search..." style="flex:1;min-width:180px" oninput="render()">
+<button class="btn gold" onclick="exportCSV()">⬇ Export CSV (Excel)</button>
+<button class="btn teal" onclick="render()">↻ Refresh</button></div>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Patient</th><th>Mobile</th><th>Doctor</th><th>Date / Time</th><th>Note</th><th>Saved</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="sub" id="count"></p></div></div></div></section>
+
+<footer><div class="wrap"><b style="color:#fff;font-size:20px">SmartClinic+</b><br>
+Appointment / WhatsApp: 03435820933 • Mon–Sat 9AM–2PM, 4PM–9PM<br>
+<small>Website by GSK — Digital Buner. Doctor profiles sample hain; clinic apni asal details se update kare.</small></div></footer>
+<a class="floatwa" href="https://wa.me/923435820933?text=Assalamualaikum%2C%20appointment%20chahiye" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+const WA="923435820933";
+const doctors=[
+ {n:"Dr. Sample — General Physician",s:"General Medicine",t:"9 AM – 2 PM",e:"🩺"},
+ {n:"Dr. Sample — Dental Surgeon",s:"Dental Care",t:"4 PM – 9 PM",e:"🦷"},
+ {n:"Dr. Sample — Child Specialist",s:"Child Health",t:"11 AM – 4 PM",e:"👶"},
+ {n:"Dr. Sample — Women Specialist",s:"Women Health",t:"4 PM – 8 PM",e:"🌸"}];
+document.getElementById('docGrid').innerHTML=doctors.map(d=>
+ `<div class="doc"><div class="avatar">${d.e}</div><span class="tag">${d.s}</span>
+  <h3>${d.n}</h3><p class="sub">🕐 ${d.t}<br>Appointment WhatsApp par confirm hoga.</p>
+  <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Assalamualaikum, mujhe '+d.s+' ke doctor se appointment chahiye')}">Book with Doctor</a></div>`).join('');
+document.getElementById('pdoctor').innerHTML=doctors.map(d=>`<option>${d.n} (${d.s})</option>`).join('')+'<option>Any Available Doctor</option>';
+const KEY="smartclinic_bookings_v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>localStorage.setItem(KEY,JSON.stringify(a));
+document.getElementById('pdate').value=new Date().toISOString().slice(0,10);
+document.getElementById('bookForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const b={name:pname.value.trim(),mobile:pmobile.value.trim(),doctor:pdoctor.value,date:pdate.value,time:ptime.value,note:pnote.value.trim(),saved:new Date().toLocaleString()};
+ if(!b.name||!b.mobile)return;
+ const a=load();a.unshift(b);save(a);render();
+ msg.textContent="✅ Booking is device ki admin sheet mein save ho gayi. WhatsApp khul raha hai…";
+ const text=`Assalamualaikum Smart Clinic, appointment request:%0AName: ${encodeURIComponent(b.name)}%0AMobile: ${encodeURIComponent(b.mobile)}%0ADoctor: ${encodeURIComponent(b.doctor)}%0ADate: ${b.date} ${encodeURIComponent(b.time)}%0ANote: ${encodeURIComponent(b.note||'-')}`;
+ setTimeout(()=>window.open(`https://wa.me/${WA}?text=${text}`,'_blank'),600);
+ e.target.reset();document.getElementById('pdate').value=new Date().toISOString().slice(0,10);
+});
+function unlock(){ if(pin.value==="1234"){lockBox.style.display="none";sheetBox.style.display="block";render();}
+ else pinMsg.textContent="❌ Ghalat PIN (demo PIN: 1234)"; }
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const all=load();const a=all.map((b,idx)=>({...b,_i:idx})).filter(b=>(b.name+b.mobile+b.doctor).toLowerCase().includes(q));
+ rows.innerHTML=a.length?a.map((b,i)=>`<tr><td>${i+1}</td><td><b>${esc(b.name)}</b></td><td>${esc(b.mobile)}</td><td>${esc(b.doctor)}</td><td>${esc(b.date)}<br>${esc(b.time)}</td><td>${esc(b.note)}</td><td>${esc(b.saved)}</td><td><button onclick="del(${b._i})" title="Delete">🗑</button></td></tr>`).join('')
+ :'<tr><td colspan="8">Abhi koi booking save nahi. Form se pehli booking karein.</td></tr>';
+ count.textContent="Total bookings (is device par): "+load().length; }
+function del(i){ if(!confirm("Ye booking delete kar dein?"))return; const a=load();a.splice(i,1);save(a);render(); }
+function exportCSV(){ const a=load(); if(!a.length){alert("Koi booking nahi hai");return;}
+ const csv="Name,Mobile,Doctor,Date,Time,Note,Saved\n"+a.map(b=>[b.name,b.mobile,b.doctor,b.date,b.time,b.note,b.saved].map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(",")).join("\n");
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));l.download='smart-clinic-bookings.csv';l.click(); }
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
