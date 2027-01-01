@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaiqa Buner — Restaurant, BBQ & Fast Food | Online Menu & WhatsApp Order</title>
+<meta name="description" content="Zaiqa Buner restaurant online menu. BBQ, Karahi, Biryani, Pizza & Fast Food. Cart banao aur WhatsApp par order karo. Cash on Delivery.">
+<meta name="theme-color" content="#140d08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140d08; --bg2:#1e130b; --card:#241710; --card2:#2c1c11;
+  --gold:#f5a623; --gold2:#ffcf6b; --red:#e63946; --green:#25d366;
+  --text:#fff7ec; --muted:#cbb59b; --line:rgba(245,166,35,.22);
+  --radius:18px; --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+.sec{padding:84px 0}
+.kicker{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.78rem;font-weight:600;text-align:center}
+.sec-title{font-size:clamp(1.9rem,4.5vw,2.9rem);text-align:center;margin:10px 0 8px}
+.sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 42px;font-size:.98rem}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(20,13,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800}
+.logo-badge{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;
+  background:linear-gradient(135deg,var(--gold),#c96a12);box-shadow:0 8px 22px rgba(245,166,35,.35)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;font-size:.94rem;font-weight:500}
+.nav-links a{opacity:.88;transition:.25s}
+.nav-links a:hover{color:var(--gold2);opacity:1}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;background:linear-gradient(135deg,var(--gold),#d97c16);color:#221203;font-weight:700;
+  padding:11px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:.25s;box-shadow:0 8px 22px rgba(245,166,35,.3)}
+.cart-btn:hover{transform:translateY(-2px)}
+.cart-count{background:#221203;color:var(--gold2);min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.78rem;padding:0 6px}
+.burger{display:none;background:transparent;color:var(--text);font-size:1.6rem;line-height:1;padding:6px}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:8px 0 16px}
+.mobile-menu a{padding:11px 6px;border-top:1px solid rgba(255,255,255,.06);font-weight:500}
+.mobile-menu.open{display:flex}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:130px 0 80px;
+  background:linear-gradient(100deg,rgba(16,9,4,.96) 30%,rgba(16,9,4,.55) 65%,rgba(16,9,4,.25)),
+  url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1800&q=80&auto=format&fit=crop') center/cover}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:130px;background:linear-gradient(transparent,var(--bg))}
+.hero-inner{position:relative;z-index:2;max-width:680px}
+.hero .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(245,166,35,.14);border:1px solid var(--line);
+  color:var(--gold2);padding:8px 15px;border-radius:999px;font-size:.84rem;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#ecdcc6;font-size:1.06rem;line-height:1.75;margin:20px 0 30px;max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.98rem;transition:.25s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#d97c16);color:#221203;box-shadow:0 12px 30px rgba(245,166,35,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(245,166,35,.45)}
+.btn-wa{background:var(--green);color:#062b16;box-shadow:0 12px 30px rgba(37,211,102,.3)}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px}
+.hero-stats b{font-size:1.5rem;color:var(--gold2);display:block;font-family:'Playfair Display',serif}
+.hero-stats small{color:var(--muted);font-size:.82rem}
+
+/* ---------- Deals ---------- */
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.deal{position:relative;border-radius:var(--radius);overflow:hidden;min-height:250px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.deal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.deal:hover img{transform:scale(1.08)}
+.deal-body{position:relative;z-index:2;width:100%;padding:52px 22px 20px;background:linear-gradient(transparent,rgba(10,5,2,.94))}
+.deal-tag{position:absolute;top:16px;left:16px;z-index:3;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:6px 13px;border-radius:999px}
+.deal h3{font-size:1.35rem;margin-bottom:5px}
+.deal p{color:#e8d5ba;font-size:.88rem;margin-bottom:12px}
+.deal-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:700;color:var(--gold2);font-size:1.2rem}
+.price s{color:#b49a7c;font-size:.92rem;font-weight:400;margin-right:7px}
+.add-btn{background:linear-gradient(135deg,var(--gold),#d97c16);color:#221203;font-weight:700;padding:10px 18px;border-radius:999px;transition:.25s;white-space:nowrap}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(245,166,35,.4)}
+.add-btn:active{transform:scale(.96)}
+
+/* ---------- Menu ---------- */
+#menu{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+.menu-tools{display:flex;flex-direction:column;gap:18px;margin-bottom:34px}
+.search-box{max-width:520px;margin:0 auto;width:100%;position:relative}
+.search-box input{width:100%;padding:15px 20px 15px 48px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text);font-size:.98rem;outline:none;transition:.25s;font-family:inherit}
+.search-box input:focus{border-color:var(--gold);background:rgba(245,166,35,.07)}
+.search-box input::placeholder{color:#a98f70}
+.search-box::before{content:"🔍";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1rem}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cat-btn{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);padding:10px 20px;border-radius:999px;font-weight:600;font-size:.9rem;transition:.25s}
+.cat-btn:hover{border-color:var(--gold)}
+.cat-btn.active{background:linear-gradient(135deg,var(--gold),#d97c16);color:#221203;border-color:transparent}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:22px}
+.dish{background:var(--card);border:1px solid rgba(245,166,35,.13);border-radius:var(--radius);overflow:hidden;transition:.35s;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.dish:hover{transform:translateY(-7px);border-color:var(--line);box-shadow:var(--shadow)}
+.dish-img{position:relative;height:185px;overflow:hidden}
+.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .dish-img img{transform:scale(1.1)}
+.dish-badge{position:absolute;top:13px;left:13px;background:rgba(16,9,4,.82);backdrop-filter:blur(6px);color:var(--gold2);
+  font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+.dish-body{padding:18px}
+.dish-body h3{font-size:1.18rem;margin-bottom:6px}
+.dish-body p{color:var(--muted);font-size:.87rem;line-height:1.6;min-height:42px}
+.dish-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.no-result{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;font-size:1rem}
+
+/* ---------- Why / Gallery / Reviews ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
+.why{background:var(--card);border:1px solid rgba(245,166,35,.13);border-radius:var(--radius);padding:30px 24px;text-align:center;transition:.3s}
+.why:hover{transform:translateY(-6px);border-color:var(--line)}
+.why .ico{font-size:2.3rem;margin-bottom:14px}
+.why h3{font-size:1.18rem;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.9rem;line-height:1.65}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gallery figure{border-radius:var(--radius);overflow:hidden;height:225px;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.1)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.review{background:var(--card);border:1px solid rgba(245,166,35,.13);border-radius:var(--radius);padding:28px 24px}
+.review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.review p{color:#e9d8bf;line-height:1.7;font-size:.94rem;margin-bottom:16px}
+.review b{color:var(--gold2)}
+.review small{display:block;color:var(--muted)}
+
+/* ---------- Info / Footer ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.info{background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+.info h3{font-size:1.25rem;margin-bottom:14px;color:var(--gold2)}
+.info p,.info li{color:#e9d8bf;font-size:.94rem;line-height:1.85}
+.info ul{list-style:none}
+.cta{margin-top:56px;text-align:center;background:linear-gradient(120deg,#3a2008,#241203);border:1px solid var(--line);
+  border-radius:26px;padding:52px 24px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:26px}
+footer{border-top:1px solid var(--line);padding:38px 0 110px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.9}
+footer .logo{justify-content:center;margin-bottom:8px}
+
+/* ---------- Floating WA + sticky cart ---------- */
+.wa-float{position:fixed;right:20px;bottom:96px;z-index:55;width:60px;height:60px;border-radius:50%;background:var(--green);
+  display:grid;place-items:center;font-size:1.7rem;box-shadow:0 14px 32px rgba(37,211,102,.45);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 17px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.sticky-cart{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:56;width:min(560px,93%);
+  background:linear-gradient(135deg,var(--gold),#d97c16);color:#221203;border-radius:999px;padding:15px 24px;
+  display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.sticky-cart.show{transform:translate(-50%,0)}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(5,2,0,.68);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#1d1209;z-index:71;
+  transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.4rem}
+.close-btn{background:rgba(255,255,255,.07);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.05rem}
+.cart-items{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.cart-empty{text-align:center;color:var(--muted);padding:56px 10px;line-height:1.8}
+.cart-item{display:flex;gap:13px;background:var(--card);border:1px solid rgba(245,166,35,.12);border-radius:15px;padding:12px;align-items:center}
+.cart-item img{width:62px;height:62px;border-radius:11px;object-fit:cover}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item h4{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .ci-price{color:var(--gold2);font-weight:700;font-size:.9rem;margin-top:3px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:29px;height:29px;border-radius:50%;background:rgba(245,166,35,.15);color:var(--gold2);font-size:1.05rem;font-weight:700}
+.qty b{min-width:18px;text-align:center}
+.drawer-foot{padding:20px 22px 26px;border-top:1px solid var(--line);background:#170d06}
+.bill-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.93rem;margin-bottom:8px}
+.bill-row.total{color:var(--text);font-weight:700;font-size:1.12rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+.bill-row.total span:last-child{color:var(--gold2)}
+.order-btn{width:100%;justify-content:center;margin-top:16px;font-size:1.02rem}
+.drawer-note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:11px}
+
+/* ---------- Toast + reveal ---------- */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:80;background:#2c1c11;color:var(--gold2);
+  border:1px solid var(--line);padding:13px 24px;border-radius:999px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .sec{padding:62px 0}
+  .hero{padding:118px 0 70px}
+  .wa-float{bottom:92px;width:55px;height:55px}
+  .cart-btn .cart-label{display:none}
+  .cart-btn{padding:11px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#home"><span class="logo-badge">🍽️</span>Zaiqa&nbsp;<span>Buner</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#deals">Deals</a><a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCart" aria-label="Open cart">🛒 <span class="cart-label">Cart</span> <span class="cart-count" id="cartCount">0</span></button>
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">🏠 Home</a><a href="#deals">🔥 Deals</a><a href="#menu">🍔 Menu</a>
+      <a href="#gallery">📸 Gallery</a><a href="#reviews">⭐ Reviews</a><a href="#contact">📍 Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <span class="badge">🔥 Buner ka No.1 Taste — Fresh Daily</span>
+    <h1>Garam, Taza,<br><em>Laziz</em> Khana<br>Ab Ek Tap Par</h1>
+    <p>BBQ, Karahi, Biryani, Pizza aur Fast Food — poora menu online dekho, cart banao aur WhatsApp par order confirm karo. Koi app nahi, koi jhanjhat nahi. Cash on Delivery available hai.</p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#menu">🍔 Menu Dekho</a>
+      <a class="btn btn-wa" href="https://wa.me/923435820933?text=Assalamualaikum!%20Mujhe%20Zaiqa%20Buner%20se%20order%20karna%20hai." target="_blank" rel="noopener">💬 WhatsApp Order</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>40+</b><small>Dishes Menu Mein</small></div>
+      <div><b>30 Min</b><small>Average Delivery</small></div>
+      <div><b>4.9 ★</b><small>Customer Rating</small></div>
+      <div><b>100%</b><small>Fresh &amp; Halal</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="sec" id="deals">
+  <div class="wrap">
+    <p class="kicker reveal">Limited Time</p>
+    <h2 class="sec-title reveal">🔥 Aaj Ki Special Deals</h2>
+    <p class="sec-sub reveal">Family ke saath khao, paisay bachao. Deal cart mein add karo aur WhatsApp par order bhej do.</p>
+    <div class="deals" id="dealsGrid"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <p class="kicker reveal">Online Menu</p>
+    <h2 class="sec-title reveal">🍽️ Hamara Menu</h2>
+    <p class="sec-sub reveal">Category chuno ya dish search karo. Pasand aaye to <b>Add +</b> dabao — order WhatsApp par chala jayega.</p>
+    <div class="menu-tools reveal">
+      <div class="search-box"><input type="search" id="searchInput" placeholder="Dish search karo… maslan Biryani, Pizza, Tikka" aria-label="Search dish"></div>
+      <div class="cats" id="catBar"></div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker reveal">Why Zaiqa Buner</p>
+    <h2 class="sec-title reveal">⭐ Log Humein Kyun Pasand Karte Hain</h2>
+    <p class="sec-sub reveal">Sirf khana nahi — poora experience. Fresh, fast aur full paisa wasool.</p>
+    <div class="why-grid">
+      <div class="why reveal"><div class="ico">🥩</div><h3>100% Fresh &amp; Halal</h3><p>Roz taza gosht aur sabzi. Frozen kuch nahi — order par banta hai, garam milta hai.</p></div>
+      <div class="why reveal"><div class="ico">🛵</div><h3>Fast Home Delivery</h3><p>Daggar aur qareebi ilaqon mein 30–45 minute mein garam khana aapke darwaze par.</p></div>
+      <div class="why reveal"><div class="ico">💵</div><h3>Cash on Delivery</h3><p>Card ki tension nahi. Khana milne par paisay do — JazzCash / EasyPaisa bhi chalta hai.</p></div>
+      <div class="why reveal"><div class="ico">👨‍👩‍👧‍👦</div><h3>Family Seating</h3><p>Saaf suthra family hall, bachon ke liye bhi araam deh jagah. Dawat aur party booking available.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery" style="padding-top:10px">
+  <div class="wrap">
+    <p class="kicker reveal">Gallery</p>
+    <h2 class="sec-title reveal">📸 Zaiqa Gallery</h2>
+    <p class="sec-sub reveal">Dekho, munh mein paani aayega — phir order karna banta hai.</p>
+    <div class="gallery">
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop" alt="BBQ skewers on grill"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=80&auto=format&fit=crop" alt="Chicken biryani plate"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80&auto=format&fit=crop" alt="Cheesy pizza"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80&auto=format&fit=crop" alt="Restaurant seating"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop" alt="Zinger burger"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop" alt="Family dinner table"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews" style="padding-top:10px">
+  <div class="wrap">
+    <p class="kicker reveal">Customer Reviews</p>
+    <h2 class="sec-title reveal">💬 Customers Kya Kehte Hain</h2>
+    <p class="sec-sub reveal">Asal log, asal zaiqa. Aap bhi try karo aur apna review WhatsApp par bhejo.</p>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>"Chicken tikka aur naan kamaal hai! WhatsApp par order kiya, 30 minute mein garam khana ghar par tha. Ab har Jumma yahin se order hota hai."</p><b>Ahmed Khan</b><small>Daggar, Buner</small></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>"Family deal bohut paisa wasool hai — biryani, karahi, kabab sab fresh. Bachon ko pizza bohut pasand aaya. Highly recommended!"</p><b>Fatima Bibi</b><small>Chamla, Buner</small></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>"Doston ke saath BBQ platter khaya, seekh kabab aur malai boti lajawab. Staff bhi bohut acha hai. Buner mein is se behtar taste mushkil hai."</p><b>Usman Ali</b><small>Torwarsak, Buner</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <p class="kicker reveal">Visit / Order</p>
+    <h2 class="sec-title reveal">📍 Timing, Location &amp; Contact</h2>
+    <p class="sec-sub reveal">Aao baith kar khao, ya ghar baithe WhatsApp par mangwao — dono mein zaiqa wahi milega.</p>
+    <div class="info-grid">
+      <div class="info reveal"><h3>🕐 Khulne Ka Time</h3>
+        <ul><li>Peer – Hafta: 11:00 AM – 11:00 PM</li><li>Jumma: 2:00 PM – 11:00 PM</li><li>Itwaar: 11:00 AM – 11:00 PM</li><li>Delivery last order: 10:30 PM</li></ul></div>
+      <div class="info reveal"><h3>📍 Address</h3>
+        <p>Main Bazaar Road, Daggar<br>Buner, Khyber Pakhtunkhwa<br><br>Family hall + takeaway + home delivery available hai.</p></div>
+      <div class="info reveal"><h3>📞 Order / Booking</h3>
+        <p>WhatsApp / Call:<br><b style="color:var(--gold2);font-size:1.15rem">0343-5820933</b><br><br>Party, dawat aur bulk order ke liye ek din pehle booking kar dein.</p></div>
+    </div>
+    <div class="cta reveal">
+      <h2>Bhook Lagi Hai? 😋</h2>
+      <p>Menu se pasand chuno, cart banao — order seedha hamare WhatsApp par aayega.</p>
+      <a class="btn btn-wa" href="https://wa.me/923435820933?text=Assalamualaikum!%20Mujhe%20Zaiqa%20Buner%20se%20order%20karna%20hai." target="_blank" rel="noopener">💬 WhatsApp Par Order Karo</a>
+      <a class="btn btn-ghost" href="tel:+923435820933">📞 Call Karo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="logo-badge">🍽️</span>Zaiqa&nbsp;<span>Buner</span></a>
+    <p>Restaurant, BBQ &amp; Fast Food — Daggar, Buner<br>
+    Order: <a href="https://wa.me/923435820933" target="_blank" rel="noopener" style="color:var(--gold2)">0343-5820933</a> (WhatsApp / Call)</p>
+    <p style="margin-top:10px;font-size:.82rem">Demo website by GSK Team — Leoni (Website Developer) • Menu prices demo hain, client ke hisaab se badal sakte hain.</p>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/923435820933?text=Assalamualaikum!%20Mujhe%20Zaiqa%20Buner%20se%20order%20karna%20hai." target="_blank" rel="noopener" aria-label="WhatsApp par order karo">💬</a>
+
+<!-- Sticky cart bar -->
+<button class="sticky-cart" id="stickyCart"><span id="stickyInfo">🛒 0 items</span><span>Cart Dekho →</span></button>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>🛒 Aapka Order</h3><button class="close-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="bill-row"><span>Subtotal</span><span id="subTotal">Rs. 0</span></div>
+    <div class="bill-row"><span>Delivery (Rs. 1,000+ par FREE)</span><span id="deliveryFee">Rs. 0</span></div>
+    <div class="bill-row total"><span>Total</span><span id="grandTotal">Rs. 0</span></div>
+    <button class="btn btn-wa order-btn" id="whatsappOrder">💬 WhatsApp Par Order Bhejo</button>
+    <p class="drawer-note">Order WhatsApp par jayega — wahan apna naam aur address likh dein. Payment: Cash on Delivery / JazzCash / EasyPaisa.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUMBER = "923435820933"; // 03435820933
+const IMG = id => "https://images.unsplash.com/photo-" + id + "?w=800&q=80&auto=format&fit=crop";
+
+const DEALS = [
+  {id:"deal1", name:"Family Deal (4–5 Log)", desc:"Chicken Karahi (half) + Biryani x2 + Seekh Kabab (6 pc) + Naan x4 + Cold Drink 1.5L", price:2499, old:3200, tag:"SAVE Rs. 701", img:IMG("1555939594-58d7cb561ad1")},
+  {id:"deal2", name:"BBQ Platter Deal", desc:"Chicken Tikka x2 + Malai Boti (8 pc) + Seekh Kabab (6 pc) + Naan x4 + Raita + Salad", price:1999, old:2600, tag:"SAVE Rs. 601", img:IMG("1544025162-d76694265947")},
+  {id:"deal3", name:"Pizza Party Deal", desc:"Large Chicken Tikka Pizza + Zinger Burger x2 + Fries (large) + Cold Drink 1.5L", price:1799, old:2350, tag:"SAVE Rs. 551", img:IMG("1513104890138-7c749659a591")}
+];
+
+const MENU = [
+  // BBQ
+  {id:"m1", cat:"BBQ", name:"Chicken Tikka (Leg)", desc:"Angaaron par bhuna masaledar tikka, raita aur salad ke saath.", price:350, badge:"🔥 Bestseller", img:IMG("1599487488170-d11ec9c172f0")},
+  {id:"m2", cat:"BBQ", name:"Chicken Malai Boti (8 pc)", desc:"Creamy, naram malai boti — munh mein ghul jane wali.", price:550, badge:"⭐ Chef Special", img:IMG("1555939594-58d7cb561ad1")},
+  {id:"m3", cat:"BBQ", name:"Beef Seekh Kabab (6 pc)", desc:"Juicy seekh kabab, hari chutney aur pyaaz ke saath.", price:600, badge:"", img:IMG("1603360946369-dc9bb6258143")},
+  {id:"m4", cat:"BBQ", name:"Chicken Boti Tikka (8 pc)", desc:"Chatpati chicken boti, lemon aur masala sprinkle ke saath.", price:500, badge:"🌶️ Spicy", img:IMG("1544025162-d76694265947")},
+  // Karahi & Handi
+  {id:"m5", cat:"Karahi & Handi", name:"Chicken Karahi (Half)", desc:"Desi ghee, tamatar aur hari mirch wali asal Peshawari karahi.", price:1100, badge:"🔥 Bestseller", img:IMG("1604908176997-125f25cc6f3d")},
+  {id:"m6", cat:"Karahi & Handi", name:"Chicken Karahi (Full)", desc:"Poori family ke liye full karahi, 1 kg chicken.", price:2100, badge:"👨‍👩‍👧 Family", img:IMG("1565557623262-b51c2513a641")},
+  {id:"m7", cat:"Karahi & Handi", name:"Chicken White Handi", desc:"Creamy white handi, adrak aur hari mirch ki khushboo.", price:1200, badge:"⭐ Chef Special", img:IMG("1631452180519-c014fe946bc7")},
+  {id:"m8", cat:"Karahi & Handi", name:"Mutton Karahi (Half)", desc:"Naram mutton, desi masalon mein slow-cooked karahi.", price:1800, badge:"", img:IMG("1546833999-b9f581a1996d")},
+  // Rice & Biryani
+  {id:"m9", cat:"Rice & Biryani", name:"Chicken Biryani", desc:"Sindhi masala biryani, raita aur salad ke saath.", price:300, badge:"🔥 Bestseller", img:IMG("1563379091339-03b21ab4a4f8")},
+  {id:"m10", cat:"Rice & Biryani", name:"Chicken Pulao", desc:"Yakhni pulao, naram chicken aur khushboodar chawal.", price:320, badge:"", img:IMG("1512058564366-18510be2db19")},
+  {id:"m11", cat:"Rice & Biryani", name:"Special Biryani (Double)", desc:"Double chicken, anda aur aloo — full loaded plate.", price:450, badge:"⭐ Special", img:IMG("1589302168068-964664d93dc0")},
+  {id:"m12", cat:"Rice & Biryani", name:"Vegetable Fried Rice", desc:"Sabzi aur anday wala Chinese style fried rice.", price:280, badge:"🥦 Veg", img:IMG("1603133872878-684f208fb84b")},
+  // Fast Food
+  {id:"m13", cat:"Fast Food", name:"Zinger Burger", desc:"Crispy zinger fillet, cheese aur special sauce.", price:380, badge:"🔥 Bestseller", img:IMG("1568901346375-23c9450c58cd")},
+  {id:"m14", cat:"Fast Food", name:"Chicken Tikka Pizza (Medium)", desc:"Cheesy pizza, tikka chunks aur capsicum topping.", price:850, badge:"🍕 Fresh Baked", img:IMG("1513104890138-7c749659a591")},
+  {id:"m15", cat:"Fast Food", name:"Chicken Shawarma", desc:"Garlic sauce wala loaded shawarma wrap.", price:250, badge:"", img:IMG("1529006557810-274b9b2fc783")},
+  {id:"m16", cat:"Fast Food", name:"Loaded Fries", desc:"Cheese sauce, chicken chunks aur jalapeno fries.", price:350, badge:"🧀 Cheesy", img:IMG("1573080496219-bb080dd4f877")},
+  // Drinks & Dessert
+  {id:"m17", cat:"Drinks & Dessert", name:"Fresh Mint Margarita", desc:"Thandi mint margarita — khane ke saath best.", price:200, badge:"❄️ Thanda", img:IMG("1556679343-c7306c1976bc")},
+  {id:"m18", cat:"Drinks & Dessert", name:"Cold Drink (1.5L)", desc:"Coke / Sprite / Fanta — family size bottle.", price:220, badge:"", img:IMG("1581636625402-29b2a704ef13")},
+  {id:"m19", cat:"Drinks & Dessert", name:"Kheer (Special)", desc:"Ghar jaisi meethi kheer, pista badam ke saath.", price:180, badge:"🍮 Meetha", img:IMG("1488477181946-6428a0291777")},
+  {id:"m20", cat:"Drinks & Dessert", name:"Gulab Jamun (4 pc)", desc:"Garam garam gulab jamun, sheera full.", price:200, badge:"🍮 Meetha", img:IMG("1666190092159-3171cf0fbb12")}
+];
+
+const CATS = ["All", ...new Set(MENU.map(m => m.cat))];
+const ALL_ITEMS = [...DEALS, ...MENU];
+const cart = new Map(); // id -> qty
+let activeCat = "All", searchText = "";
+
+const rs = n => "Rs. " + n.toLocaleString("en-PK");
+const $ = id => document.getElementById(id);
+
+/* Deals render */
+$("dealsGrid").innerHTML = DEALS.map(d => `
+  <article class="deal reveal">
+    <img loading="lazy" src="${d.img}" alt="${d.name}">
+    <span class="deal-tag">${d.tag}</span>
+    <div class="deal-body">
+      <h3>${d.name}</h3><p>${d.desc}</p>
+      <div class="deal-row">
+        <span class="price"><s>${rs(d.old)}</s>${rs(d.price)}</span>
+        <button class="add-btn" onclick="addToCart('${d.id}')">Add +</button>
+      </div>
+    </div>
+  </article>`).join("");
+
+/* Category buttons */
+$("catBar").innerHTML = CATS.map(c =>
+  `<button class="cat-btn${c === "All" ? " active" : ""}" data-cat="${c}">${c === "All" ? "🍽️ All" : c}</button>`).join("");
+$("catBar").addEventListener("click", e => {
+  const btn = e.target.closest(".cat-btn"); if (!btn) return;
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderMenu();
+});
+$("searchInput").addEventListener("input", e => { searchText = e.target.value.trim().toLowerCase(); renderMenu(); });
+
+function renderMenu() {
+  const items = MENU.filter(m =>
+    (activeCat === "All" || m.cat === activeCat) &&
+    (!searchText || (m.name + " " + m.desc + " " + m.cat).toLowerCase().includes(searchText)));
+  $("menuGrid").innerHTML = items.length ? items.map(m => `
+    <article class="dish">
+      <div class="dish-img"><img loading="lazy" src="${m.img}" alt="${m.name}">
+        ${m.badge ? `<span class="dish-badge">${m.badge}</span>` : ""}</div>
+      <div class="dish-body">
+        <h3>${m.name}</h3><p>${m.desc}</p>
+        <div class="dish-row"><span class="price">${rs(m.price)}</span>
+        <button class="add-btn" onclick="addToCart('${m.id}')">Add +</button></div>
+      </div>
+    </article>`).join("")
+    : `<p class="no-result">😔 Is naam ki dish nahi mili. Kuch aur search karo — maslan "Biryani" ya "Pizza".</p>`;
+}
+renderMenu();
+
+/* Cart logic */
+function addToCart(id) {
+  cart.set(id, (cart.get(id) || 0) + 1);
+  updateCart();
+  const item = ALL_ITEMS.find(i => i.id === id);
+  showToast("✅ " + item.name + " cart mein add ho gaya");
+}
+function changeQty(id, delta) {
+  const q = (cart.get(id) || 0) + delta;
+  if (q <= 0) cart.delete(id); else cart.set(id, q);
+  updateCart();
+}
+function cartTotals() {
+  let count = 0, subtotal = 0;
+  cart.forEach((qty, id) => {
+    const item = ALL_ITEMS.find(i => i.id === id);
+    count += qty; subtotal += item.price * qty;
+  });
+  const delivery = subtotal === 0 || subtotal >= 1000 ? 0 : 100;
+  return { count, subtotal, delivery, total: subtotal + delivery };
+}
+function updateCart() {
+  const t = cartTotals();
+  $("cartCount").textContent = t.count;
+  $("stickyInfo").textContent = "🛒 " + t.count + (t.count === 1 ? " item" : " items") + " • " + rs(t.subtotal);
+  $("stickyCart").classList.toggle("show", t.count > 0);
+  $("subTotal").textContent = rs(t.subtotal);
+  $("deliveryFee").textContent = t.delivery === 0 ? (t.subtotal ? "FREE 🎉" : rs(0)) : rs(t.delivery);
+  $("grandTotal").textContent = rs(t.total);
+  if (!cart.size) {
+    $("cartItems").innerHTML = `<div class="cart-empty">🛒<br><b>Cart khaali hai</b><br>Menu se apni pasand ki dish Add karo,<br>phir yahan se WhatsApp order bhejo.</div>`;
+    return;
+  }
+  $("cartItems").innerHTML = [...cart.entries()].map(([id, qty]) => {
+    const i = ALL_ITEMS.find(x => x.id === id);
+    return `<div class="cart-item">
+      <img src="${i.img}" alt="${i.name}">
+      <div class="ci-info"><h4>${i.name}</h4><div class="ci-price">${rs(i.price)} × ${qty} = ${rs(i.price * qty)}</div></div>
+      <div class="qty">
+        <button onclick="changeQty('${id}',-1)" aria-label="Kam karo">−</button><b>${qty}</b>
+        <button onclick="changeQty('${id}',1)" aria-label="Zyada karo">+</button>
+      </div></div>`;
+  }).join("");
+}
+updateCart();
+
+/* Drawer open/close */
+function openDrawer() { $("drawer").classList.add("open"); $("overlay").classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeDrawer() { $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); document.body.style.overflow = ""; }
+$("openCart").addEventListener("click", openDrawer);
+$("stickyCart").addEventListener("click", openDrawer);
+$("closeCart").addEventListener("click", closeDrawer);
+$("overlay").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* WhatsApp checkout */
+$("whatsappOrder").addEventListener("click", () => {
+  if (!cart.size) { showToast("⚠️ Pehle cart mein kuch add karo"); return; }
+  const t = cartTotals();
+  let msg = "Assalamualaikum! Mujhe *Zaiqa Buner* se order karna hai:\n\n";
+  cart.forEach((qty, id) => {
+    const i = ALL_ITEMS.find(x => x.id === id);
+    msg += "• " + i.name + " x" + qty + " = " + rs(i.price * qty) + "\n";
+  });
+  msg += "\nSubtotal: " + rs(t.subtotal);
+  msg += "\nDelivery: " + (t.delivery === 0 ? "FREE" : rs(t.delivery));
+  msg += "\n*Total: " + rs(t.total) + "*";
+  msg += "\n\nNaam: \nAddress: \nPayment: Cash on Delivery";
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+/* Toast */
+let toastTimer;
+function showToast(text) {
+  const el = $("toast");
+  el.textContent = text; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+/* Mobile menu */
+$("burger").addEventListener("click", () => $("mobileMenu").classList.toggle("open"));
+$("mobileMenu").addEventListener("click", e => { if (e.target.tagName === "A") $("mobileMenu").classList.remove("open"); });
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+
+<style>
+/* ===== CEO Upgrade: auto motions + sounds ===== */
+body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 20% 30%,rgba(245,166,35,.16),transparent 40%),radial-gradient(circle at 80% 70%,rgba(230,57,70,.12),transparent 40%),radial-gradient(circle at 60% 10%,rgba(37,211,102,.08),transparent 35%);
+ animation:bgMove 14s ease-in-out infinite alternate}
+@keyframes bgMove{from{transform:translate(-3%,-2%) rotate(0)}to{transform:translate(3%,2%) rotate(4deg)}}
+.logo-badge{animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.btn,.cart-btn{position:relative;overflow:hidden;transition:transform .18s}
+.btn:active,.cart-btn:active,button:active{transform:scale(.94)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.wa-float{animation:waPulse 1.8s ease-in-out infinite}
+@keyframes waPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{transform:scale(1.12);box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.dish,.deal,.review,.info-card{transition:transform .35s,box-shadow .35s;will-change:transform}
+.dish:hover,.deal:hover,.review:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(245,166,35,.35)}
+.dish img,.deal img{transition:transform .6s}
+.dish:hover img{transform:scale(1.12) rotate(1.5deg)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.steam{position:fixed;bottom:-40px;font-size:26px;opacity:.55;pointer-events:none;z-index:1;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(40px) rotate(25deg);opacity:0}}
+.marquee{overflow:hidden;background:linear-gradient(90deg,#c96a12,var(--gold),#c96a12);color:#221203;font-weight:700;padding:9px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pop{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.25)}}
+.fly-dot{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--gold);z-index:99;pointer-events:none;box-shadow:0 0 14px var(--gold)}
+</style>
+<script>
+/* ===== Sounds (WebAudio, koi file nahi) ===== */
+let AC=null;
+function tone(f,d=.09,type='sine',g=.12,when=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime+when);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+when+d);o.connect(v).connect(AC.destination);o.start(AC.currentTime+when);o.stop(AC.currentTime+when+d)}catch(e){}}
+const clickSnd=()=>tone(880,.06,'triangle',.08);
+const addSnd=()=>{tone(660,.08,'sine',.12);tone(990,.1,'sine',.12,.07)};
+const orderSnd=()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.14,'triangle',.13,i*.09))};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a'); if(!b)return;
+  if(b.id==='whatsappOrder'){orderSnd();return}
+  if(/add/i.test(b.textContent||'')||b.classList.contains('add-btn')){addSnd();
+    const c=document.querySelector('.cart-btn'); if(c){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+    const r=b.getBoundingClientRect(),d=document.createElement('div');d.className='fly-dot';
+    d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';document.body.appendChild(d);
+    const cr=c?c.getBoundingClientRect():r;
+    d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${cr.left-r.left}px,${cr.top-r.top}px) scale(.3)`,opacity:.4}],{duration:650,easing:'cubic-bezier(.5,-0.2,.3,1)'}).onfinish=()=>d.remove();
+    return}
+  clickSnd();
+});
+/* Floating food emojis auto-move */
+['🍗','🍕','🍔','🍟','🥘','🍖'].forEach((e,i)=>{const s=document.createElement('span');s.className='steam';s.textContent=e;s.style.left=(6+i*16)+'%';s.style.animationDuration=(11+i*2.3)+'s';s.style.animationDelay=(i*1.7)+'s';document.body.appendChild(s)});
+/* Marquee strip header ke neeche */
+const mq=document.createElement('div');mq.className='marquee';mq.innerHTML='<div>'+'🔥 Fresh BBQ &nbsp;•&nbsp; 🍕 Pizza &nbsp;•&nbsp; 🥘 Karahi &nbsp;•&nbsp; 🍔 Fast Food &nbsp;•&nbsp; 🚀 Fast Delivery &nbsp;•&nbsp; 💵 Cash on Delivery &nbsp;•&nbsp; '.repeat(4)+'</div>';
+const hdr=document.querySelector('header'); if(hdr&&hdr.nextSibling)hdr.parentNode.insertBefore(mq,hdr.nextSibling);
+/* Order admin sheet ke liye save (is browser mein) */
+document.getElementById('whatsappOrder')?.addEventListener('click',()=>{
+  try{const items=[];document.querySelectorAll('#cartItems .cart-item, #cartItems > div').forEach(el=>items.push(el.textContent.trim().replace(/\s+/g,' ')));
+  const total=document.body.innerText.match(/Total[^\d]*([\d,]+)/)?.[1]||'';
+  const orders=JSON.parse(localStorage.getItem('zaiqa_orders')||'[]');
+  if(items.length){orders.push({id:'ZB-'+Date.now().toString().slice(-6),time:new Date().toLocaleString('en-PK'),items,total,status:'New'});localStorage.setItem('zaiqa_orders',JSON.stringify(orders))}}catch(e){}
+});
+</script>
+</body>
+</html>

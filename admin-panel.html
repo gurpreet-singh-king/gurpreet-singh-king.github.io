@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaiqa Buner — Admin Panel</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Poppins,system-ui,sans-serif;background:#140d08;color:#fff7ec;min-height:100vh}
+body::before{content:"";position:fixed;inset:-50%;z-index:-1;background:radial-gradient(circle at 25% 30%,rgba(245,166,35,.18),transparent 40%),radial-gradient(circle at 80% 75%,rgba(230,57,70,.13),transparent 40%);animation:bg 12s ease-in-out infinite alternate}
+@keyframes bg{to{transform:translate(3%,2%) rotate(3deg)}}
+.wrap{width:min(1050px,94%);margin:0 auto;padding:34px 0 60px}
+.card{background:rgba(36,23,16,.92);border:1px solid rgba(245,166,35,.3);border-radius:20px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:up .6s ease}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+h1{font-size:1.7rem}h1 span{color:#f5a623}.sub{color:#cbb59b;margin:6px 0 20px;font-size:.92rem}
+label{display:block;margin:14px 0 6px;font-size:.88rem;color:#ffcf6b;font-weight:600}
+input,select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(245,166,35,.35);background:#1e130b;color:#fff7ec;font-size:1rem;outline:none;transition:.25s}
+input:focus{border-color:#f5a623;box-shadow:0 0 0 3px rgba(245,166,35,.25);transform:scale(1.01)}
+button{cursor:pointer;border:none;font-family:inherit;font-weight:700;border-radius:999px;padding:13px 22px;transition:.2s}
+button:active{transform:scale(.94)}
+.btn{background:linear-gradient(135deg,#f5a623,#d97c16);color:#221203;width:100%;margin-top:20px;font-size:1.02rem;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sh 3s infinite}
+@keyframes sh{60%,100%{transform:translateX(120%)}}
+.err{color:#ff7b86;margin-top:12px;min-height:20px;font-size:.9rem}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.login-box{max-width:430px;margin:7vh auto 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input{flex:1;min-width:180px;width:auto}
+.tbtn{background:#2c1c11;color:#ffcf6b;border:1px solid rgba(245,166,35,.4)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:11px 10px;border-bottom:1px solid rgba(245,166,35,.18);text-align:left;vertical-align:top}
+th{color:#ffcf6b;background:rgba(245,166,35,.08)}tr{animation:up .4s ease}tr:hover td{background:rgba(245,166,35,.05)}
+select{width:auto;padding:7px 10px;font-size:.85rem}.del{background:#e63946;color:#fff;padding:7px 13px;font-size:.82rem}
+.empty{text-align:center;color:#cbb59b;padding:36px 10px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{flex:1;min-width:140px;background:#241710;border:1px solid rgba(245,166,35,.25);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:1.5rem;color:#ffcf6b;display:block}
+@media(max-width:640px){table{font-size:.8rem}th,td{padding:8px 6px}}
+</style></head><body><div class="wrap">
+<div class="card login-box" id="loginBox">
+<h1>🔐 Zaiqa <span>Admin Panel</span></h1>
+<p class="sub">Teen cheezein likhein: username, password aur secret key.</p>
+<label>Username</label><input id="u" autocomplete="username" placeholder="Username likhein">
+<label>Password</label><input id="p" type="password" autocomplete="current-password" placeholder="Password likhein">
+<label>Secret Key</label><input id="k" type="password" placeholder="Secret key likhein">
+<button class="btn" id="loginBtn">Login Karo →</button>
+<p class="err" id="err"></p>
+</div>
+
+<div id="panel" style="display:none">
+<div class="card">
+<h1>📋 Orders <span>Sheet</span></h1>
+<p class="sub">Is browser se hue orders yahan dikhte hain. Website: <a href="zaiqa-buner.html" style="color:#ffcf6b">zaiqa-buner.html</a></p>
+<div class="stats"><div class="stat"><b id="stTotal">0</b>Total Orders</div><div class="stat"><b id="stNew">0</b>New</div><div class="stat"><b id="stDone">0</b>Done</div></div>
+<div class="toolbar"><input id="q" placeholder="🔍 Search karo (id, item, status)…">
+<button class="tbtn" id="exp">⬇ Export CSV</button><button class="tbtn" id="logout">Logout</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Order ID</th><th>Time</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table><p class="empty" id="empty" style="display:none">Abhi koi order nahi. Website se order karo, yahan aa jayega.</p></div>
+</div></div></div>
+<script>
+const H={u:"a15a51062b528521f2eb9dba600164e5084842182724e9ac7f5b60a5e88efc55",p:"61fd8f5fd0fb233b053af08d4a0eeb7d131fcbb6a746f2bdcc032fc235e081f0",k:"bb30052d2985fd73c6c29919baeb84eff2802bc97720d0c62c5818f1acd8c6a7"};
+let AC=null;function tone(f,d=.09,w=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.11,AC.currentTime+w);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+w+d);o.connect(v).connect(AC.destination);o.start(AC.currentTime+w);o.stop(AC.currentTime+w+d)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))tone(880,.06)});
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const $=id=>document.getElementById(id);
+async function login(){
+ const[hu,hp,hk]=await Promise.all([sha($('u').value.trim()),sha($('p').value),sha($('k').value.trim())]);
+ if(hu===H.u&&hp===H.p&&hk===H.k){sessionStorage.setItem('zaiqa_admin','1');[523,659,784].forEach((f,i)=>tone(f,.13,i*.09));show()}
+ else{$('err').textContent='❌ Galat hai. Username, password aur secret key dobara check karein.';tone(196,.25);$('loginBox').classList.remove('shake');void $('loginBox').offsetWidth;$('loginBox').classList.add('shake')}
+}
+$('loginBtn').onclick=login;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('panel').style.display==='none')login()});
+function orders(){try{return JSON.parse(localStorage.getItem('zaiqa_orders')||'[]')}catch(e){return[]}}
+function save(o){localStorage.setItem('zaiqa_orders',JSON.stringify(o))}
+function render(){
+ const q=$('q').value.toLowerCase(),all=orders();
+ $('stTotal').textContent=all.length;$('stNew').textContent=all.filter(o=>o.status==='New').length;$('stDone').textContent=all.filter(o=>o.status==='Done').length;
+ const list=all.filter(o=>JSON.stringify(o).toLowerCase().includes(q));
+ $('empty').style.display=list.length?'none':'block';
+ $('rows').innerHTML=list.slice().reverse().map(o=>`<tr><td><b>${o.id}</b></td><td>${o.time}</td><td>${(o.items||[]).join('<br>')}</td><td>${o.total?'Rs '+o.total:'—'}</td>
+ <td><select onchange="setStatus('${o.id}',this.value)">${['New','Preparing','Delivered','Done','Cancel'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><button class="del" onclick="delOrder('${o.id}')">Delete</button></td></tr>`).join('');
+}
+window.setStatus=(id,s)=>{const o=orders();const x=o.find(v=>v.id===id);if(x)x.status=s;save(o);tone(990,.08);render()};
+window.delOrder=id=>{if(confirm('Order delete kar dein?')){save(orders().filter(o=>o.id!==id));render()}};
+$('q').oninput=render;
+$('exp').onclick=()=>{const rows=[['Order ID','Time','Items','Total','Status'],...orders().map(o=>[o.id,o.time,(o.items||[]).join(' | '),o.total,o.status])];
+ const csv=rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='zaiqa-orders.csv';a.click()};
+$('logout').onclick=()=>{sessionStorage.removeItem('zaiqa_admin');location.reload()};
+function show(){$('loginBox').style.display='none';$('panel').style.display='block';render()}
+if(sessionStorage.getItem('zaiqa_admin')==='1')show();
+</script></body></html>
