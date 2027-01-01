@@ -145,10 +145,81 @@ footer{background:#061222;color:#93a4bc;text-align:center;padding:26px;font-size
 .dashRow i:nth-child(2){animation-delay:.25s}.dashRow i:nth-child(3){animation-delay:.5s}.dashRow i:nth-child(4){animation-delay:.75s}.dashRow i:nth-child(5){animation-delay:1s}
 @keyframes barGrow{0%,100%{height:35%}50%{height:96%}}
 @media(prefers-reduced-motion:reduce){.stage *,.heroBadges span{animation:none!important}}
+
+/* ===== Premium restyle (Manisha review): simple, premium, non-cartoonic ===== */
+:root{--ink:#050b16;--ink2:#0a1628;--panel:#0d1b31;--panel2:#101f38;--gold:#c8a24a;--gold2:#e6c87a;--teal:#35b5a8;--text:#f2f0e9;--mut2:#a9b4c6;--line2:rgba(200,162,74,.22)}
+body{background:var(--ink);color:var(--text)}
+nav{background:rgba(5,11,22,.88);border-bottom:1px solid var(--line2)}
+.logo{color:var(--text);letter-spacing:.01em}.logo span{color:var(--gold)}
+.links{color:#cdd6e4}.links a:hover{color:var(--gold2)}
+.hero{background:radial-gradient(900px 520px at 85% -10%,rgba(200,162,74,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(53,181,168,.14),transparent 60%),linear-gradient(135deg,#050b16,#0a1a30 58%,#071423)}
+.hero:before,.hero:after{opacity:.35}
+.eyebrow{color:var(--gold2)}
+h1{letter-spacing:-.01em;color:#fff}
+.role{color:var(--teal)}
+.lead{color:#c9d3e2}
+.btn{border-radius:10px;letter-spacing:.01em}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171106}
+.ghost{border-color:rgba(230,200,122,.45);color:var(--text)}
+.ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.photoCard{background:linear-gradient(160deg,#12233f,#0a1628);border:1px solid var(--line2);border-radius:18px;transform:none;box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.photoCard img{border-radius:12px}
+.photoCap{color:var(--text)}.photoCap span{color:var(--teal)}
+.stats{background:var(--ink2);border-bottom:1px solid var(--line2)}
+.stat b{color:var(--gold2)}.stat span{color:var(--mut2)}
+section{background:var(--ink)}section.alt{background:var(--ink2)}
+.kicker{color:var(--gold)}
+h2{color:#fff;letter-spacing:-.01em}
+.sub{color:var(--mut2)}
+.card,.skill,.cert{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.08);border-radius:16px;color:var(--text)}
+.card:hover{border-color:var(--line2);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card h3,.skilltop,.cert b{color:#fff}
+.card p,.skill p,.cert span{color:var(--mut2)}
+.icon{background:rgba(200,162,74,.12);color:var(--gold2);border:1px solid var(--line2);border-radius:12px;font-size:19px}
+.tag{background:rgba(255,255,255,.07);color:#cdd6e4}
+.open{color:var(--teal)}
+.bar{background:rgba(255,255,255,.1)}.bar i{background:linear-gradient(90deg,var(--teal),var(--gold))}
+.marquee{background:#03070f;border-block:1px solid var(--line2);color:var(--gold2)}
+.job{background:var(--panel);border-left:3px solid var(--gold);border-radius:0 14px 14px 0}
+.job h3{color:#fff}.job .when{color:var(--teal)}.job p,.job li{color:var(--mut2)}
+.cert:hover{border-color:var(--gold)}.cert a{color:var(--teal)}
+.contact{background:radial-gradient(800px 420px at 50% -20%,rgba(200,162,74,.18),transparent 60%),linear-gradient(135deg,#050b16,#0a1a30)}
+.contact p{color:#c9d3e2}
+footer{background:#03070f;color:#7e8ca3;border-top:1px solid rgba(255,255,255,.06)}
+.sheet{background:linear-gradient(170deg,#101f38,#0a1628);color:var(--text);border:1px solid var(--line2)}
+.sheet h3{color:#fff}.sheet p,.sheet li{color:#c9d3e2}.sheet h4{color:var(--gold)}
+.close{background:transparent;border-color:rgba(255,255,255,.2);color:#fff}
+.feats div{background:rgba(255,255,255,.06);color:#dbe3ef}
+.phase b{color:#fff}.dot{background:var(--gold);color:#171106}
+.toast{background:#101f38;border:1px solid var(--line2);color:var(--text)}
+/* Live skills, premium */
+.showCard{background:linear-gradient(165deg,#101f38,#0a1628);border:1px solid rgba(255,255,255,.09);border-radius:16px}
+.showCard:hover{border-color:var(--line2);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.showCard h3{color:#fff}.showCard p{color:var(--mut2)}
+.stage{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:12px}
+.lineIcon{width:56px;height:56px;color:var(--gold2)}
+.brushSvg{position:absolute;width:34px;height:34px;animation:brushMove 2.8s ease-in-out infinite}
+.tlScreen{background:linear-gradient(120deg,#0e2a47,#123a5e);color:var(--gold2);font-size:20px}
+.tlTrack i:nth-child(1){background:var(--teal)}.tlTrack i:nth-child(2){background:var(--gold)}.tlTrack i:nth-child(3){background:#3d6ea5}
+.phone{border-color:rgba(230,200,122,.6);background:linear-gradient(170deg,#0e2a47,#071423)}
+.phone:before{color:var(--gold2);font-size:22px}
+.heart{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.bubble{background:#f2f0e9}
+.codeBox{background:#03070f;border:1px solid rgba(255,255,255,.08)}
+.codeBox .k{color:var(--gold2)}.codeBox .s{color:#7fd1c4}.codeBox .f{color:#9fc3e8}
+.wave i{background:var(--teal)}
+.layers i{border-radius:12px}
+.layers i:nth-child(1){background:linear-gradient(135deg,#123a5e,#0e2a47);border:1px solid rgba(255,255,255,.14)}
+.layers i:nth-child(2){background:linear-gradient(135deg,#8a6d2f,#c8a24a)}
+.layers i:nth-child(3){background:linear-gradient(135deg,#0f766e,#35b5a8);color:#fff;font-size:26px}
+.socIcon{border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.dash{background:#0d1b31;border:1px solid rgba(255,255,255,.1);color:var(--text)}
+.dash b{color:#fff}
+.dashRow i{background:linear-gradient(180deg,var(--gold2),var(--teal))}
 </style></head><body>
 <nav><div class="navin"><a class="logo" href="#top">Gurpreet Singh <span>GSK</span></a><div class="links"><a href="#liveSkills">Live Skills</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></div></nav>
 
-<header class="hero" id="top"><div class="heroBadges"><span>🎬</span><span>🤖</span><span>💻</span><span>🎨</span><span>🎓</span></div><div class="wrap"><div class="herogrid">
+<header class="hero" id="top"><div class="wrap"><div class="herogrid">
 <div>
 <div class="eyebrow">Available for Remote Work · Buner, Pakistan</div>
 <h1>Gurpreet Singh</h1>
@@ -172,14 +243,14 @@ footer{background:#061222;color:#93a4bc;text-align:center;padding:26px;font-size
 <div class="kicker">Live Skills in Action</div><h2>Har skill, live animation ke saath</h2>
 <p class="sub">Jo kaam main karta hoon, woh yahan chalta hua dikh raha hai — video editing ki timeline, code typing, AI chatbot, sab kuch live. Kisi card par click karein.</p>
 <div class="showGrid">
-<button class="showCard" onclick="toast('Video Editing — Reels, Shorts aur motion graphics')"><div class="stage"><div class="tl"><div class="tlScreen">▶</div><div class="tlTrack"><i></i><i></i><i></i><span class="playhead"></span></div></div></div><h3>🎬 Video Editing</h3><p>Timeline par clips kat-te hue, hooks, captions, sound effects aur motion graphics.</p></button>
-<button class="showCard" onclick="toast('Content Creation — roz nayi posts aur reels')"><div class="stage"><div class="phone"></div><span class="heart" style="right:26%;bottom:18%">❤</span><span class="heart" style="right:20%;bottom:10%;animation-delay:.8s">❤</span><span class="heart" style="right:32%;bottom:8%;animation-delay:1.6s">❤</span></div><h3>📱 Content Creation</h3><p>Reels, posts aur stories jo log scroll na karein — camera se publish tak.</p></button>
-<button class="showCard" onclick="toast('AI Automation — chatbot 24 ghantay jawab deta hai')"><div class="stage"><div class="robot">🤖</div><span class="bubble" style="left:8%;top:16%">Assalam-o-Alaikum!</span><span class="bubble" style="right:7%;bottom:16%;animation-delay:1.2s">Jawab tayyar hai ✓</span></div><h3>🤖 AI Automation</h3><p>WhatsApp chatbot aur auto-reply — subah, shaam ya aadhi raat, jawab foran.</p></button>
-<button class="showCard" onclick="toast('Web Development — live websites aur systems')"><div class="stage"><div class="codeBox"><div class="codeLine"><span class="k">const</span> site = <span class="f">build</span>(<span class="s">'Zaiqa Buner'</span>);</div><div class="codeLine">site.<span class="f">addAdmin</span>(panel);</div><div class="codeLine">site.<span class="f">goLive</span>(); <span class="s">// ✓ Live</span></div></div></div><h3>💻 Web Development</h3><p>Code likha, website bani, live ho gayi — admin panel aur database ke saath.</p></button>
-<button class="showCard" onclick="toast('Customer Service — khush customer, wapas aata hai')"><div class="stage"><div class="headset">🎧</div><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div><h3>🎧 Customer Service</h3><p>Chat aur call par tez, polite jawab — 4 saal ka customer dealing tajurba.</p></button>
-<button class="showCard" onclick="toast('Graphic Design aur VFX — rang bolte hain')"><div class="stage"><div class="layers"><i></i><i></i><i>✦</i></div><span class="brush">🖌️</span></div><h3>🎨 Graphic Design &amp; VFX</h3><p>Layers, rang aur effects — thumbnails, posters aur logo jo nazar kheench lein.</p></button>
-<button class="showCard" onclick="toast('Social Media Management — chaaron platforms')"><div class="stage"><span class="socIcon" style="left:12%;top:18%;background:#ff0000">▶</span><span class="socIcon" style="left:38%;top:44%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);animation-delay:.6s">◎</span><span class="socIcon" style="right:12%;top:16%;background:#000;animation-delay:1.1s">♪</span><span class="socIcon" style="right:30%;bottom:12%;background:#1877f2;animation-delay:1.6s">f</span></div><h3>📣 Social Media Management</h3><p>YouTube, TikTok, Instagram, Facebook — posting, SEO aur growth ek saath.</p></button>
-<button class="showCard" onclick="toast('Digital Smart School System — poora school ek dashboard par')"><div class="stage"><div class="dash"><b>🎓 Smart School Dashboard</b><div class="dashRow"><i></i><i></i><i></i><i></i><i></i></div></div></div><h3>🎓 Digital Smart School System</h3><p>Attendance, fees, results — poora school ek live dashboard par.</p></button>
+<button class="showCard" onclick="toast('Video Editing — Reels, Shorts aur motion graphics')"><div class="stage"><div class="tl"><div class="tlScreen">▶</div><div class="tlTrack"><i></i><i></i><i></i><span class="playhead"></span></div></div></div><h3>Video Editing</h3><p>Timeline par clips kat-te hue, hooks, captions, sound effects aur motion graphics.</p></button>
+<button class="showCard" onclick="toast('Content Creation — roz nayi posts aur reels')"><div class="stage"><div class="phone"></div><span class="heart" style="right:26%;bottom:18%"></span><span class="heart" style="right:20%;bottom:10%;animation-delay:.8s"></span><span class="heart" style="right:32%;bottom:8%;animation-delay:1.6s"></span></div><h3>Content Creation</h3><p>Reels, posts aur stories jo log scroll na karein — camera se publish tak.</p></button>
+<button class="showCard" onclick="toast('AI Automation — chatbot 24 ghantay jawab deta hai')"><div class="stage"><div class="robot"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><span class="bubble" style="left:8%;top:16%">Assalam-o-Alaikum!</span><span class="bubble" style="right:7%;bottom:16%;animation-delay:1.2s">Jawab tayyar hai ✓</span></div><h3>AI Automation</h3><p>WhatsApp chatbot aur auto-reply — subah, shaam ya aadhi raat, jawab foran.</p></button>
+<button class="showCard" onclick="toast('Web Development — live websites aur systems')"><div class="stage"><div class="codeBox"><div class="codeLine"><span class="k">const</span> site = <span class="f">build</span>(<span class="s">'Zaiqa Buner'</span>);</div><div class="codeLine">site.<span class="f">addAdmin</span>(panel);</div><div class="codeLine">site.<span class="f">goLive</span>(); <span class="s">// ✓ Live</span></div></div></div><h3>Web Development</h3><p>Code likha, website bani, live ho gayi — admin panel aur database ke saath.</p></button>
+<button class="showCard" onclick="toast('Customer Service — khush customer, wapas aata hai')"><div class="stage"><div class="headset"><svg class="lineIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M19 20a3 3 0 0 1-3 2h-3"/></svg></div><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div><h3>Customer Service</h3><p>Chat aur call par tez, polite jawab — 4 saal ka customer dealing tajurba.</p></button>
+<button class="showCard" onclick="toast('Graphic Design aur VFX — rang bolte hain')"><div class="stage"><div class="layers"><i></i><i></i><i>✦</i></div><svg class="lineIcon brushSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></div><h3>Graphic Design &amp; VFX</h3><p>Layers, rang aur effects — thumbnails, posters aur logo jo nazar kheench lein.</p></button>
+<button class="showCard" onclick="toast('Social Media Management — chaaron platforms')"><div class="stage"><span class="socIcon" style="left:12%;top:18%;background:#ff0000">▶</span><span class="socIcon" style="left:38%;top:44%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);animation-delay:.6s">◎</span><span class="socIcon" style="right:12%;top:16%;background:#000;animation-delay:1.1s">♪</span><span class="socIcon" style="right:30%;bottom:12%;background:#1877f2;animation-delay:1.6s">f</span></div><h3>Social Media Management</h3><p>YouTube, TikTok, Instagram, Facebook — posting, SEO aur growth ek saath.</p></button>
+<button class="showCard" onclick="toast('Digital Smart School System — poora school ek dashboard par')"><div class="stage"><div class="dash"><b>Smart School Dashboard</b><div class="dashRow"><i></i><i></i><i></i><i></i><i></i></div></div></div><h3>Digital Smart School System</h3><p>Attendance, fees, results — poora school ek live dashboard par.</p></button>
 </div></div></section>
 
 
@@ -264,7 +335,7 @@ const pc=$('#photoCard');pc.addEventListener('pointermove',e=>{const r=pc.getBou
 pc.addEventListener('pointerleave',()=>pc.style.transform='');
 
 /* Services */
-const services=[['Web Development','Responsive, fast, professional websites and web applications','⬢'],['Software Development','Custom systems built for real business needs','◆'],['Digital Smart School System','Complete school software: portals, fees, results, attendance','🎓'],['Healthcare & Hospital Systems','Clinic and hospital websites with booking and admin panels','✚'],['Graphic Designing','Logos, banners, thumbnails and social media creatives','✦'],['VFX & Video Editing','Reels, promos, YouTube videos with voice-over and motion graphics','▶'],['AI Chatbots & Automation','Smart bots for customer support and business workflows','◉'],['Social Media Management','Content planning, posting, SEO and page growth','◎'],['Portfolio & CV Design','Professional portfolios and resumes that get replies','▤'],['Remote Customer Service','Chat, email and phone-style support with 4 years experience','☎'],['Data Entry & Back-Office','Accurate, fast, deadline-focused records and stock work','▦'],['Leadership & Team Management','Coordinating people, tasks and timelines','♟']];
+const services=[['Web Development','Responsive, fast, professional websites and web applications','⬢'],['Software Development','Custom systems built for real business needs','◆'],['Digital Smart School System','Complete school software: portals, fees, results, attendance','◆'],['Healthcare & Hospital Systems','Clinic and hospital websites with booking and admin panels','✚'],['Graphic Designing','Logos, banners, thumbnails and social media creatives','✦'],['VFX & Video Editing','Reels, promos, YouTube videos with voice-over and motion graphics','▶'],['AI Chatbots & Automation','Smart bots for customer support and business workflows','◉'],['Social Media Management','Content planning, posting, SEO and page growth','◎'],['Portfolio & CV Design','Professional portfolios and resumes that get replies','▤'],['Remote Customer Service','Chat, email and phone-style support with 4 years experience','☎'],['Data Entry & Back-Office','Accurate, fast, deadline-focused records and stock work','▦'],['Leadership & Team Management','Coordinating people, tasks and timelines','♟']];
 $('#serviceGrid').innerHTML=services.map(s=>`<button class="card" onclick="toast('${s[0]} — WhatsApp par message karein')"><div class="icon">${s[2]}</div><h3>${s[0]}</h3><p>${s[1]}</p></button>`).join('');
 
 /* In-demand skills */
